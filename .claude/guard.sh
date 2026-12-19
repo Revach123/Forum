@@ -9,6 +9,9 @@ if ! printf '%s' "$url" | grep -Eiq 'Revach123/forum(\.git)?$'; then
 fi
 base="${1:-origin/main}"
 git fetch -q origin main 2>/dev/null || true
+if ! git rev-parse -q --verify "$base^{commit}" >/dev/null; then
+  echo "BLOCKED: cannot read $base - run: git fetch origin main"; exit 1
+fi
 allowed='^(index\.html|functions/api/forum\.js|offline/.*|assets/.*|\.claude/agent\.md)$'
 changed="$( { git diff --name-only "$base"...HEAD; git diff --name-only; git diff --name-only --cached; git ls-files --others --exclude-standard; } | sort -u | sed '/^$/d')"
 bad="$(printf '%s\n' "$changed" | grep -Ev "$allowed" || true)"
