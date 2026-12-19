@@ -2,8 +2,6 @@
 .github
 .claude
 functions
-worker.js
-wrangler.jsonc
 node_modules
 README.md
 CLAUDE.md
