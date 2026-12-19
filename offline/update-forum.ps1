@@ -1,4 +1,4 @@
-# BRETLER offline copy - update script (runs from the USB drive, needs internet).
+# Forum offline copy - update script (runs from the USB drive, needs internet).
 # Downloads the latest forum content into forum-data.js. When something changed,
 # the previous copy is kept as forum-prev.js so FORUM.html can show what changed.
 $ErrorActionPreference = 'Stop'
@@ -14,7 +14,7 @@ $tmp = Join-Path $dir 'bretler-new.tmp'
 $keyFile = Join-Path $dir 'forum-key.txt'
 if (-not (Test-Path -LiteralPath $keyFile)) { throw 'forum-key.txt is missing - update the drive once from the forum page (logged in)' }
 $xk = ([IO.File]::ReadAllText($keyFile, $enc)).Trim()
-Write-Host 'Downloading BRETLER content...'
+Write-Host 'Downloading the forum content...'
 Invoke-WebRequest -UseBasicParsing -Uri ($site + '/api/forum?op=export&fmt=js&xk=' + $xk) -OutFile $tmp
 $new = [IO.File]::ReadAllText($tmp, $enc)
 if (-not $new.StartsWith('window.BRETLER_DATA={"hash":"')) { Remove-Item $tmp; throw 'Unexpected answer from the server' }
@@ -31,7 +31,7 @@ if (Test-Path -LiteralPath $data) {
 Move-Item -Force -LiteralPath $tmp -Destination $data
 # newer viewer page, if available
 try {
-  $viewer = Join-Path $dir 'BRETLER.new.tmp'
+  $viewer = Join-Path $dir 'FORUM.new.tmp'
   Invoke-WebRequest -UseBasicParsing -Uri ($site + '/offline/FORUM.html') -OutFile $viewer
   if ((Get-Item -LiteralPath $viewer).Length -gt 2000) { Move-Item -Force -LiteralPath $viewer -Destination (Join-Path $dir 'FORUM.html') } else { Remove-Item $viewer }
 } catch { Write-Host 'Viewer page not updated (kept the existing one).' }

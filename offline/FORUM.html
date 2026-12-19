@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>BRETLER - עותק לא מקוון</title>
-<!-- עותק לא מקוון של הפורום BRETLER. נפתח מהדיסק און קי בלחיצה כפולה, בלי אינטרנט.
+<title>עותק לא מקוון</title>
+<!-- עותק לא מקוון של הפורום. נפתח מהדיסק און קי בלחיצה כפולה, בלי אינטרנט.
      הנתונים: forum-data.js (העדכון האחרון) ו-forum-prev.js (העדכון שלפניו - להצגת השינויים).
      העדכון: מהאתר (בדף הפורום: #/offline) או בהרצת update-forum.cmd מהדיסק במחשב עם אינטרנט. -->
 <style>
@@ -30,7 +30,7 @@ button,input{font:inherit;color:inherit}
 .top{background:linear-gradient(180deg,#1f3a5f,#18304f);color:#fff;border-bottom:3px solid var(--gold)}
 .top-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{color:#fff!important;text-decoration:none!important;display:flex;align-items:baseline;gap:10px}
-.logo b{font-family:'David','Times New Roman',serif;font-weight:900;font-size:1.8rem;letter-spacing:.14em;direction:ltr}
+.logo b{font-family:'David','Times New Roman',serif;font-weight:900;font-size:1.8rem}
 .logo small{color:#e9d9a8;font-size:.82rem}
 .qs{flex:1;min-width:180px;display:flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;overflow:hidden}
 .qs input{flex:1;background:none;border:0;padding:7px 12px;color:#fff;outline:none;min-width:0}
@@ -92,12 +92,12 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <a class="logo" href="#/"><b>BRETLER</b><small>עותק לא מקוון</small></a>
+  <a class="logo" href="#/"><b id="siteName">הפורום</b><small>עותק לא מקוון</small></a>
   <form class="qs" id="qs"><input id="qsIn" placeholder="חיפוש בכל ההודעות..." aria-label="חיפוש"><button aria-label="חפש">🔍</button></form>
   <span class="sync" id="sync"></span>
 </div></header>
 <main class="wrap" id="app"></main>
-<div class="foot">עותק לא מקוון של BRETLER · לעדכון: לחברו למחשב עם אינטרנט ולהריץ את <b>update-forum.cmd</b> מהדיסק, או לפתוח את הפורום באתר ← "עותק לדיסק און קי"</div>
+<div class="foot">עותק לא מקוון של הפורום · לעדכון: לחברו למחשב עם אינטרנט ולהריץ את <b>update-forum.cmd</b> מהדיסק, או לפתוח את הפורום באתר ← "עותק לדיסק און קי"</div>
 
 <script src="forum-data.js"></script>
 <script src="forum-prev.js"></script>
@@ -105,6 +105,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 (() => {
 'use strict';
 const D = window.BRETLER_DATA, P = window.BRETLER_PREV;
+const SITE = (D && D.site) || 'הפורום';
+try { document.getElementById('siteName').textContent = SITE; } catch {}
 const $ = (s) => document.querySelector(s);
 const app = $('#app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -196,7 +198,7 @@ function newsBar() {
 
 // ── תצוגות ──
 function viewHome() {
-  document.title = 'BRETLER - עותק לא מקוון';
+  document.title = SITE + ' - עותק לא מקוון';
   const cnt = (fid) => { const ts = D.threads.filter((t) => t.forum === fid); return { t: ts.length, p: ts.reduce((s, t) => s + (postsBy.get(t.id) || []).length, 0), ch: ts.some((t) => threadChanged(t.id)) }; };
   const rows = D.forums.map((f) => { const c = cnt(f.id); return `
     <div class="frow"><div class="ficon">${esc(f.icon || '💬')}</div>
@@ -216,7 +218,7 @@ function threadRow(t) {
 }
 function viewForum(fid) {
   const f = forums.get(fid); if (!f) return viewHome();
-  document.title = f.name + ' - BRETLER';
+  document.title = f.name + ' - ' + SITE;
   const list = D.threads.filter((t) => t.forum === fid).sort((a, b) => (b.pinned - a.pinned) || (b.last_at - a.last_at));
   app.innerHTML = `<div class="crumbs"><a href="#/">ראשי</a> ‹ ${esc(f.name)}</div>${newsBar()}
     <div class="card"><div class="card-h"><h2>${esc(f.icon || '')} ${esc(f.name)}</h2><span class="fdesc">${esc(f.desc || '')}</span></div>
@@ -234,7 +236,7 @@ function viewThread(id, anchor) {
   const t = threads.get(id); if (!t) return viewHome();
   const f = forums.get(t.forum);
   const ps = postsBy.get(id) || [];
-  document.title = t.title + ' - BRETLER';
+  document.title = t.title + ' - ' + SITE;
   app.innerHTML = `<div class="crumbs"><a href="#/">ראשי</a> ‹ ${f ? `<a href="#/f/${encodeURIComponent(f.id)}">${esc(f.name)}</a> ‹ ` : ''}${esc(t.title)}</div>
     <div class="card"><div class="thead"><h1>${esc(t.title)}</h1>
       <div class="tsub"><span>${esc(t.author)}</span><span>${when(t.created_at)}</span><span>${ps.length} הודעות</span>${(t.tags || []).map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}</div></div>
@@ -250,7 +252,7 @@ function changeItem(p, kind) {
     <div class="snip">${esc(snip(p.body))}</div></div>`;
 }
 function viewChanges() {
-  document.title = 'שינויים - BRETLER';
+  document.title = 'שינויים - ' + SITE;
   let body;
   if (!P) body = '<div class="empty">זה העדכון הראשון בדיסק, ולכן אין עדיין עם מה להשוות. בעדכון הבא יוצגו כאן כל השינויים.<br><a href="#/timeline">לכל הפעילות לפי תאריך ←</a></div>';
   else if (!hasDiff || (!nChanges && !C.goneThreads.length)) body = `<div class="empty">לא היו שינויים בין העדכון הקודם (${when(P.synced_at)}) לעדכון האחרון.<br><a href="#/timeline">לכל הפעילות לפי תאריך ←</a></div>`;
@@ -270,7 +272,7 @@ function viewChanges() {
   window.scrollTo(0, 0);
 }
 function viewTimeline() {
-  document.title = 'כל הפעילות - BRETLER';
+  document.title = 'כל הפעילות - ' + SITE;
   const items = [...D.posts].sort((a, b) => b.created_at - a.created_at).slice(0, 300);
   let h = '', last = '';
   for (const p of items) {

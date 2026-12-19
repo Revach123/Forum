@@ -25,6 +25,8 @@
 //   POST /api/forum  { op:'me' } / { op:'logout' } / { op:'export_key' } (מפתח קריאה לעותק הלא מקוון; GET op=export&xk=)
 //   POST /api/forum  { op:'users_list' | 'user_save' {email, name, active} | 'user_delete' {email}, admin_key }
 //   POST /api/forum  { op:'mod', thread_id, action:'pin'|'unpin'|'lock'|'unlock'|'delete'|'move'|'tags'|'rename', forum?, tags?, title?, admin_key }
+//   GET  /api/forum?op=texts                                 -> { texts, defaults }  (פתוח לכולם)
+//   POST /api/forum  { op:'texts_save', texts:{...}, admin_key }
 //   POST /api/forum  { op:'admin_check', admin_key }
 //   POST /api/forum  { op:'admin_change_code', admin_key, new_code }
 //   POST /api/forum  { op:'agent_list', admin_key }                                -> { tasks:[...] }
@@ -253,15 +255,39 @@ async function sessionUser(db, request) {
     await db.prepare('UPDATE bretler_sessions SET last_seen = ?, expires_at = ? WHERE token_hash = ?').bind(now(), now() + SESSION_DAYS * 86400, th).run();
   return { email: r.email, name: r.name, token_hash: th };
 }
-function loginMail(name, code) {
+// טקסטים של האתר (שם, כותרת משנה, הודעת פתיחה, כניסה, שורת תחתית) - ניתנים לעריכה מדף הניהול (#/admin/texts).
+// נשמרים ב-bretler_config בשם 'texts' (JSON); שדה ריק = ברירת המחדל שכאן.
+const TEXT_DEFAULTS = {
+  site_name: 'פורום כשרות בשוק ההון',
+  site_sub: 'עיון הלכתי בענייני השקעות וחיסכון',
+  welcome_title: 'ברוכים הבאים',
+  welcome_sub: 'לפורום הלכה בנושאים הקשורים לכשרות בשוק ההון',
+  welcome_body: 'הפורום נועד ללימוד ולעיון משותף בשאלות ההלכתיות העולות בעולם החיסכון וההשקעות: ריבית והיתר עסקא, השקעה במניות ובאגרות חוב, קרנות נאמנות וקרנות סל, קופות גמל, קרנות השתלמות ופנסיה, ושמירת שבת וכשרות בפעילות החברות.\n\nמטרתנו להעמיק יחד בסוגיות, לברר את הדברים מתוך המקורות, ולסייע זה לזה להתנהל בממון בדרך התורה.\n\n- נכתוב בשפה נקייה ומכובדת, ונשמור על כבודו של כל משתתף ועל כבוד תלמידי החכמים.\n- נביא מקורות במדויק, ונבחין בין דברים מבוררים לבין סברא והשערה.\n- לא נפרסם פרטים אישיים, ולא נכתוב דברים שיש בהם לשון הרע או רכילות.',
+  welcome_note: 'הדברים הנכתבים בפורום הם לעיון וללימוד בלבד, ואינם הוראה למעשה. בכל שאלה למעשה יש לפנות לרב מוסמך.',
+  welcome_sign: 'בברכה,\nהנהלת הפורום',
+  login_title: 'כניסה לפורום',
+  login_intro: 'הכניסה לפורום מיועדת למשתמשים מורשים בלבד. הקלידו את כתובת המייל, ותקבלו אליה קוד כניסה.',
+  footer: 'הדיונים מתפרסמים בשם שברשימת המורשים · ההלכה למעשה - יש לשאול מורה הוראה',
+};
+const TEXT_MAX = { welcome_body: 6000, welcome_note: 1000, login_intro: 1000, footer: 500 };
+async function loadTexts(db) {
+  const row = await db.prepare("SELECT value FROM bretler_config WHERE key = 'texts'").first();
+  let saved = {}; try { saved = JSON.parse(row?.value || '{}'); } catch {}
+  const out = {};
+  for (const k of Object.keys(TEXT_DEFAULTS)) out[k] = (typeof saved[k] === 'string' && saved[k].trim()) ? saved[k] : TEXT_DEFAULTS[k];
+  return out;
+}
+
+function loginMail(name, code, site) {
+  site = String(site || '').replace(/[<>&]/g, '');
   const html = `<div style="background:#f4efe4;padding:32px 16px;font-family:Arial,Heebo,sans-serif;direction:rtl;text-align:center">
     <div style="max-width:420px;margin:0 auto;background:#fffdf8;border:1px solid #e4d9c3;border-radius:14px;padding:28px">
-    <div style="font-family:Georgia,serif;font-size:26px;font-weight:900;letter-spacing:4px;color:#1f3a5f">BRETLER</div>
+    <div style="font-family:Georgia,serif;font-size:24px;font-weight:900;color:#1f3a5f">${site}</div>
     <p style="color:#2b2418;font-size:16px">שלום ${String(name || '').replace(/[<>&]/g, '')},</p>
     <p style="color:#7a6d58;font-size:15px">קוד הכניסה שלך לפורום:</p>
     <div style="font-size:34px;font-weight:700;letter-spacing:8px;color:#b8892b;direction:ltr;margin:10px 0">${code}</div>
     <p style="color:#a3967f;font-size:13px">הקוד תקף ל-${CODE_MINUTES} דקות. אם לא ביקשת להיכנס - אפשר להתעלם מהמייל.</p></div></div>`;
-  return { subject: `קוד כניסה ל-BRETLER: ${code}`, html, text: `קוד הכניסה שלך ל-BRETLER: ${code}\nהקוד תקף ל-${CODE_MINUTES} דקות.` };
+  return { subject: `קוד כניסה ל${site}: ${code}`, html, text: `קוד הכניסה שלך ל${site}: ${code}\nהקוד תקף ל-${CODE_MINUTES} דקות.` };
 }
 
 const taskOut = (t) => ({ ...t, messages: JSON.parse(t.messages || '[]') });
@@ -286,6 +312,8 @@ export async function onRequestGet({ request, env }) {
     const FORUM_IDS = new Set(FORUMS.map((f) => f.id));
     const u = new URL(request.url);
     const op = u.searchParams.get('op') || 'forums';
+    // הטקסטים של האתר - פתוחים לכולם (נדרשים כבר במסך הכניסה)
+    if (op === 'texts') return json({ ok: true, texts: await loadTexts(db), defaults: TEXT_DEFAULTS });
     let user = await sessionUser(db, request);
     // עותק לא מקוון: סקריפט העדכון בדיסק שולח מפתח קריאה אישי (xk) - מאפשר רק ייצוא, לא כתיבה
     if (!user && op === 'export' && (u.searchParams.get('xk') || '').length >= 32) {
@@ -469,7 +497,8 @@ export async function onRequestGet({ request, env }) {
       const tm = await tagsFor(db, threads.map((t) => t.id));
       for (const t of threads) t.tags = tm.get(t.id) || [];
       const forums = FORUMS.map(({ id, name, icon, desc }) => ({ id, name, icon, desc }));
-      const content = JSON.stringify({ forums, threads, posts });
+      const site = (await loadTexts(db)).site_name;
+      const content = JSON.stringify({ site, forums, threads, posts });
       const hash = (await sha(content)).slice(0, 16);
       // hash ראשון בקובץ - סקריפט העדכון שבדיסק משווה אותו כדי לדעת אם היו שינויים
       const body = `{"hash":"${hash}","synced_at":${now()},` + content.slice(1);
@@ -551,7 +580,7 @@ export async function onRequestPost({ request, env }) {
         await db.prepare('INSERT INTO bretler_login_codes (email, code_hash, ip_hash, created_at, expires_at) VALUES (?, ?, ?, ?, ?)')
           .bind(email, await sha('code:' + email + ':' + code), ipHash, t, t + CODE_MINUTES * 60).run();
         let sent = null;
-        try { sent = await sendViaScript(env, [{ to: email, ...loginMail(u.name, code) }]); } catch (e) { console.log('bretler login mail: ' + (e && e.message)); }
+        try { sent = await sendViaScript(env, [{ to: email, ...loginMail(u.name, code, (await loadTexts(db)).site_name) }]); } catch (e) { console.log('bretler login mail: ' + (e && e.message)); }
         if (!sent) return json({ ok: false, error: 'mail_failed' }, 502);
         await db.prepare('DELETE FROM bretler_login_codes WHERE created_at < ?').bind(t - 86400).run();
         return json({ ok: true });
@@ -620,6 +649,17 @@ export async function onRequestPost({ request, env }) {
         return json({ ok: true });
       }
 
+      case 'texts_save': {
+        if (!isAdmin) return json({ ok: false, error: 'forbidden' }, 403);
+        const inp = d.texts && typeof d.texts === 'object' ? d.texts : {};
+        const out = {};
+        for (const k of Object.keys(TEXT_DEFAULTS)) {
+          const v = String(inp[k] ?? '').replace(/\r\n?/g, '\n').trim().slice(0, TEXT_MAX[k] || 200);
+          if (v && v !== TEXT_DEFAULTS[k]) out[k] = v;
+        }
+        await db.prepare("INSERT INTO bretler_config (key, value) VALUES ('texts', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(out)).run();
+        return json({ ok: true, texts: await loadTexts(db) });
+      }
       case 'admin_change_code': {
         if (!isAdmin) return json({ ok: false, error: 'unauthorized' }, 401);
         const nc = String(d.new_code || '');

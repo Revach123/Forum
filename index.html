@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="./favicon.png?v=1">
-<title>BRETLER</title>
+<title>פורום</title>
 <style>
 @font-face{font-family:'Frank Ruhl Libre';font-weight:400;font-display:swap;src:url('/fonts/FrankRuhlLibre-Regular.woff2') format('woff2');}
 @font-face{font-family:'Frank Ruhl Libre';font-weight:500;font-display:swap;src:url('/fonts/FrankRuhlLibre-Medium.woff2') format('woff2');}
@@ -44,7 +44,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 [data-theme=dark] .top{background:linear-gradient(180deg,#111827,#0d1420)}
 .top-in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .logo{display:flex;align-items:baseline;gap:10px;color:#fff;text-decoration:none!important}
-.logo b{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:1.9rem;letter-spacing:.14em;direction:ltr}
+.logo b{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:1.7rem}
+@media (max-width:600px){.logo b{font-size:1.3rem}}
 .logo small{color:#e9d9a8;font-size:.82rem;font-weight:300}
 .qsearch{flex:1;min-width:200px;display:flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;overflow:hidden}
 .qsearch input{flex:1;background:none;border:0;padding:8px 12px;color:#fff;outline:none}
@@ -349,7 +350,7 @@ textarea.inp{min-height:180px;resize:vertical;line-height:1.8;font-size:1rem}
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="logo" href="#/"><b>BRETLER</b><small>פורום דיונים בתורה</small></a>
+    <a class="logo" href="#/"><b id="siteName"></b><small id="siteSub"></small></a>
     <form class="qsearch" id="qs" autocomplete="off">
       <input id="qsIn" placeholder="חיפוש מילים בכל ההודעות..." aria-label="חיפוש">
       <a href="#/search">חיפוש מתקדם</a>
@@ -368,13 +369,14 @@ textarea.inp{min-height:180px;resize:vertical;line-height:1.8;font-size:1rem}
   <a href="#/admin">ניהול פורומים</a>
   <a href="#/admin/agent">🤖 סוכן פיתוח</a>
   <a href="#/admin/users">👥 משתמשים</a>
+  <a href="#/admin/texts">✍ טקסטים</a>
   <a href="#/admin/code">🔑 קוד ניהול</a>
   <span style="opacity:.8">אפשר לערוך ולמחוק כל הודעה, גם ישנה</span>
   <button id="adminOut" style="margin-inline-start:auto">יציאה ממצב ניהול</button>
 </div></div>
 
 <main class="wrap" id="app"><div class="loading">טוען...</div></main>
-<div class="foot">BRETLER · הדיונים מתפרסמים בשם שברשימת המורשים · ההלכה למעשה - יש לשאול מורה הוראה · <a href="#/offline">💾 עותק לדיסק און קי</a> · <a href="#/admin">ניהול</a></div>
+<div class="foot"><span id="siteFoot"></span> · <a href="#/offline">💾 עותק לדיסק און קי</a> · <a href="#/admin">ניהול</a></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -598,6 +600,7 @@ async function route() {
     if (parts[0] === 'admin') {            // דף הניהול עובד גם בלי כניסה לחשבון - עם קוד הניהול בלבד
       if (parts[1] === 'agent') return await viewAgent(parts[2]);
       if (parts[1] === 'code') return await viewCode();
+      if (parts[1] === 'texts') return await viewTexts();
       if (parts[1] === 'users') return await viewUsers();
       return await viewAdmin();
     }
@@ -616,34 +619,88 @@ async function route() {
 }
 
 // ── כניסה עם קוד למייל ──
+// ── טקסטים של האתר (נערכים בניהול: #/admin/texts) ──
+let T = LS.get('texts', null) || {};
+function applyTexts() {
+  $('#siteName').textContent = T.site_name || '';
+  $('#siteSub').textContent = T.site_sub || '';
+  $('#siteFoot').textContent = T.footer || '';
+}
+function setTitle(x) { document.title = x ? x + ' · ' + (T.site_name || '') : (T.site_name || ''); }
+async function loadTexts() {
+  try { const r = await (await fetch(API + '?op=texts', { cache: 'no-store' })).json(); if (r.ok) { T = r.texts; LS.set('texts', T); } } catch {}
+  applyTexts();
+}
+// טקסט חופשי: שורה ריקה = פסקה חדשה, שורות שמתחילות ב"- " = רשימה, **מודגש**
+function txt(src) {
+  const inl = (l) => esc(l).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  return String(src || '').split(/\n\s*\n/).map((blk) => {
+    const lines = blk.split('\n').filter((l) => l.trim());
+    if (!lines.length) return '';
+    if (lines.every((l) => /^\s*[-•]\s/.test(l))) return `<ul class="wl-rules">${lines.map((l) => `<li>${inl(l.replace(/^\s*[-•]\s/, ''))}</li>`).join('')}</ul>`;
+    return `<p>${lines.map(inl).join('<br>')}</p>`;
+  }).join('');
+}
+
+async function viewTexts() {
+  if (!(await needAdmin())) return;
+  setTitle('טקסטים');
+  let r; try { r = await (await fetch(API + '?op=texts', { cache: 'no-store' })).json(); } catch { r = {}; }
+  const cur = r.texts || T, def = r.defaults || {};
+  const F = [
+    ['site_name', 'שם האתר (בכותרת העליונה ובלשונית הדפדפן)', 1], ['site_sub', 'כותרת משנה ליד השם', 1],
+    ['welcome_title', 'הודעת פתיחה - כותרת', 1], ['welcome_sub', 'הודעת פתיחה - כותרת משנה', 1],
+    ['welcome_body', 'הודעת פתיחה - תוכן (שורה ריקה = פסקה חדשה, שורה שמתחילה ב"- " = סעיף ברשימה, **מודגש**)', 9],
+    ['welcome_note', 'הודעת פתיחה - הערה בתיבה', 3], ['welcome_sign', 'הודעת פתיחה - חתימה', 2],
+    ['login_title', 'מסך הכניסה - כותרת', 1], ['login_intro', 'מסך הכניסה - הסבר', 3],
+    ['footer', 'שורת התחתית בכל הדפים', 2],
+  ];
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">ראשי</a> ‹ <span>טקסטים</span></div>
+    ${adminTabs('texts')}
+    <div class="card"><div class="card-h"><h2>✍ הטקסטים של האתר</h2></div>
+      <div class="editor">
+        <div class="fdesc" style="margin-bottom:12px">כל שינוי נשמר מיד לכל המשתמשים. שדה שמרוקנים חוזר לנוסח ברירת המחדל. שמות הפורומים ותיאוריהם נערכים בלשונית "פורומים".</div>
+        ${F.map(([k, label, rows]) => `<div class="field"><label>${esc(label)}</label>${rows > 1
+          ? `<textarea class="inp" data-k="${k}" rows="${rows}" style="min-height:${rows * 1.7}em">${esc(cur[k] || '')}</textarea>`
+          : `<input class="inp" data-k="${k}" value="${esc(cur[k] || '')}">`}
+          ${def[k] && def[k] !== cur[k] ? `<button type="button" class="btn ghost sm" data-def="${k}" style="margin-top:4px">↺ לנוסח המקורי</button>` : ''}</div>`).join('')}
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="txSave">שמירה</button><a class="btn ghost" href="#/" id="txPrev">צפייה בדף</a></div>
+      </div>
+    </div>`;
+  app.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.def) { app.querySelector(`[data-k="${b.dataset.def}"]`).value = def[b.dataset.def]; return; }
+    if (b.id !== 'txSave') return;
+    const texts = {}; app.querySelectorAll('[data-k]').forEach((el) => { texts[el.dataset.k] = el.value; });
+    b.disabled = true;
+    try { const j = await api(null, { op: 'texts_save', texts, admin_key: adminKey }); T = j.texts; LS.set('texts', T); applyTexts(); toast('נשמר'); viewTexts(); }
+    catch (err) { toast(err.message); b.disabled = false; }
+  };
+  window.scrollTo(0, 0);
+}
+
 function viewLogin() {
-  document.title = 'כניסה · BRETLER';
+  setTitle('כניסה');
   const last = localStorage.getItem('bretler.lastEmail') || '';
   app.innerHTML = `
     <div class="card welcome">
       <div class="wl-top">
         <div class="wl-bh">בס"ד</div>
-        <h1>ברוכים הבאים</h1>
-        <div class="wl-sub">לפורום הלכה בנושאים הקשורים לכשרות בשוק ההון</div>
+        <h1>${esc(T.welcome_title)}</h1>
+        ${T.welcome_sub ? `<div class="wl-sub">${esc(T.welcome_sub)}</div>` : ''}
       </div>
       <div class="wl-body">
-        <p>הפורום נועד ללימוד ולעיון משותף בשאלות ההלכתיות העולות בעולם החיסכון וההשקעות:
-          ריבית והיתר עסקא, השקעה במניות ובאגרות חוב, קרנות נאמנות וקרנות סל, קופות גמל, קרנות השתלמות ופנסיה, ושמירת שבת וכשרות בפעילות החברות.</p>
-        <p>מטרתנו להעמיק יחד בסוגיות, לברר את הדברים מתוך המקורות, ולסייע זה לזה להתנהל בממון בדרך התורה.</p>
-        <ul class="wl-rules">
-          <li>נכתוב בשפה נקייה ומכובדת, ונשמור על כבודו של כל משתתף ועל כבוד תלמידי החכמים.</li>
-          <li>נביא מקורות במדויק, ונבחין בין דברים מבוררים לבין סברא והשערה.</li>
-          <li>לא נפרסם פרטים אישיים, ולא נכתוב דברים שיש בהם לשון הרע או רכילות.</li>
-        </ul>
-        <div class="wl-note">הדברים הנכתבים בפורום הם לעיון וללימוד בלבד, ואינם הוראה למעשה. בכל שאלה למעשה יש לפנות לרב מוסמך.</div>
-        <div class="wl-sign">בברכה,<br>הנהלת הפורום</div>
+        ${txt(T.welcome_body)}
+        ${T.welcome_note ? `<div class="wl-note">${esc(T.welcome_note)}</div>` : ''}
+        ${T.welcome_sign ? `<div class="wl-sign">${esc(T.welcome_sign).replace(/\n/g, '<br>')}</div>` : ''}
       </div>
     </div>
     <div class="card login">
-      <div class="card-h"><h2>כניסה לפורום</h2></div>
+      <div class="card-h"><h2>${esc(T.login_title)}</h2></div>
       <div class="editor">
         <div id="lStep1">
-          <div class="fdesc" style="margin-bottom:12px">הכניסה לפורום מיועדת למשתמשים מורשים בלבד. הקלידו את כתובת המייל, ותקבלו אליה קוד כניסה.</div>
+          <div class="fdesc" style="margin-bottom:12px">${esc(T.login_intro)}</div>
           <div class="field"><label>כתובת מייל</label><input class="inp" id="lEmail" type="email" dir="ltr" autocomplete="email" value="${esc(last)}" placeholder="name@gmail.com"></div>
           <label class="remember"><input type="checkbox" id="lRemember" checked> לזכור אותי במכשיר הזה (בלי קוד בכניסות הבאות)</label>
           <button class="btn" id="lSend">שליחת קוד</button>
@@ -691,7 +748,7 @@ async function viewHome() {
   app.innerHTML = '<div class="loading">טוען...</div>';
   const [j, tg] = await Promise.all([api({ op: 'forums' }), api({ op: 'tags' })]);
   FORUMS = j.forums;
-  document.title = 'BRETLER';
+  setTitle();
   const rows = j.forums.map((f) => `
     <div class="frow">
       <div class="ficon">${f.icon}</div>
@@ -742,7 +799,7 @@ async function viewForum(fid, q) {
   ]);
   const base = fid ? `#/f/${fid}` : `#/tag/${encodeURIComponent(tag)}`;
   const link = (o) => { const p = new URLSearchParams({ sort, page: 1, ...(tag && fid ? { tag } : {}), ...(filter ? { q: filter } : {}), ...o }); return base + '?' + p; };
-  document.title = (f ? f.name : '#' + tag) + ' · BRETLER';
+  setTitle((f ? f.name : '#' + tag));
   const rows = j.threads.map((t) => {
     const unread = isUnread(t);
     const state = t.pinned ? '📌' : t.locked ? '🔒' : unread ? '<span style="color:#dc2626">●</span>' : '○';
@@ -880,7 +937,7 @@ async function viewThread(id, anchor, noView) {
   const f = forumOf(t.forum);
   const prevSeen = seen[id];
   seen[id] = t.last_post_id || (posts.at(-1) || {}).id; LS.set('seen', seen);
-  document.title = t.title + ' · BRETLER';
+  setTitle(t.title);
   const byId = new Map(posts.map((p) => [p.id, p]));
   const firstId = posts[0]?.id;
   const postHtml = (p, i) => {
@@ -1087,7 +1144,7 @@ async function wireTagPicker(id, initial, forum) {
 async function viewNew(fid) {
   const { q } = parse();
   const f = forumOf(fid) || null;
-  document.title = 'דיון חדש · BRETLER';
+  setTitle('דיון חדש');
   app.innerHTML = `
     <div class="crumbs"><a href="#/">ראשי</a> ‹ ${f ? `<a href="#/f/${f.id}">${esc(f.name)}</a> ‹ ` : ''}<span>דיון חדש</span></div>
     <div class="card">
@@ -1122,7 +1179,7 @@ async function viewAdmin() {
   if (!(await needAdmin())) return;
   const j = await api({ op: 'forums' });
   FORUMS = j.forums;
-  document.title = 'ניהול · BRETLER';
+  setTitle('ניהול');
   const row = (f, i) => `
     <div class="arow" data-id="${f.id}">
       <div class="ord"><button data-up="${i}" ${i === 0 ? 'disabled' : ''} title="למעלה">▲</button><button data-down="${i}" ${i === FORUMS.length - 1 ? 'disabled' : ''} title="למטה">▼</button></div>
@@ -1198,7 +1255,7 @@ async function viewAdmin() {
 }
 
 function adminTabs(on) {
-  return `<div class="atabs"><a href="#/admin" class="${on === 'forums' ? 'on' : ''}">⚙ פורומים</a><a href="#/admin/agent" class="${on === 'agent' ? 'on' : ''}">🤖 סוכן פיתוח</a><a href="#/admin/users" class="${on === 'users' ? 'on' : ''}">👥 משתמשים מורשים</a><a href="#/admin/code" class="${on === 'code' ? 'on' : ''}">🔑 קוד ניהול</a></div>`;
+  return `<div class="atabs"><a href="#/admin" class="${on === 'forums' ? 'on' : ''}">⚙ פורומים</a><a href="#/admin/agent" class="${on === 'agent' ? 'on' : ''}">🤖 סוכן פיתוח</a><a href="#/admin/users" class="${on === 'users' ? 'on' : ''}">👥 משתמשים מורשים</a><a href="#/admin/texts" class="${on === 'texts' ? 'on' : ''}">✍ טקסטים</a><a href="#/admin/code" class="${on === 'code' ? 'on' : ''}">🔑 קוד ניהול</a></div>`;
 }
 async function needAdmin() {
   if (!adminKey) await askAdmin();
@@ -1209,7 +1266,7 @@ async function needAdmin() {
 // ── משתמשים מורשים ──
 async function viewUsers() {
   if (!(await needAdmin())) return;
-  document.title = 'משתמשים · BRETLER';
+  setTitle('משתמשים');
   const j = await api(null, { op: 'users_list', admin_key: adminKey });
   const row = (u) => `
     <div class="urow" data-email="${esc(u.email)}">
@@ -1251,13 +1308,13 @@ async function viewUsers() {
 // ── קוד ניהול ──
 async function viewCode() {
   if (!(await needAdmin())) return;
-  document.title = 'קוד ניהול · BRETLER';
+  setTitle('קוד ניהול');
   app.innerHTML = `
     <div class="crumbs"><a href="#/">ראשי</a> ‹ <span>קוד ניהול</span></div>
     ${adminTabs('code')}
     <div class="card"><div class="card-h"><h2>🔑 החלפת קוד הניהול</h2></div>
       <div class="editor">
-        <div class="fdesc" style="margin-bottom:12px">קוד הניהול של BRETLER נפרד מקוד הדשבורד של האתר. הקוד נשמר בשרת בצורה מוצפנת (hash) בלבד, כך שאי אפשר לשחזר אותו - רק להחליף.</div>
+        <div class="fdesc" style="margin-bottom:12px">קוד הניהול של הפורום נפרד מקוד הדשבורד של האתר. הקוד נשמר בשרת בצורה מוצפנת (hash) בלבד, כך שאי אפשר לשחזר אותו - רק להחליף.</div>
         <div class="row2">
           <div class="field"><label>קוד חדש (4 ספרות או יותר)</label><input class="inp" type="password" inputmode="numeric" id="nc1" autocomplete="new-password"></div>
           <div class="field"><label>הקלדה חוזרת</label><input class="inp" type="password" inputmode="numeric" id="nc2" autocomplete="new-password"></div>
@@ -1281,7 +1338,7 @@ const ST_LABEL = { pending: 'ממתין לסוכן', working: 'הסוכן עוב
 let agentTimer = null;
 async function viewAgent(sel) {
   if (!(await needAdmin())) return;
-  document.title = 'סוכן פיתוח · BRETLER';
+  setTitle('סוכן פיתוח');
   const j = await api(null, { op: 'agent_list', admin_key: adminKey });
   const tasks = j.tasks;
   const cur = sel === 'new' ? null : tasks.find((t) => t.id === +sel) || null;
@@ -1413,7 +1470,7 @@ async function viewSearch(q) {
     q: q.get('q') || '', mode: q.get('mode') || 'all', in: q.get('in') || 'all',
     author: q.get('author') || '', forum: q.get('forum') || '', tag: q.get('tag') || '', since: q.get('since') || '', page: +(q.get('page') || 1),
   };
-  document.title = 'חיפוש · BRETLER';
+  setTitle('חיפוש');
   $('#qsIn').value = P.q;
   const radio = (name, val, label) => `<label><input type="radio" name="${name}" value="${val}"${P[name] === val ? ' checked' : ''}><span>${label}</span></label>`;
   app.innerHTML = `
@@ -1509,7 +1566,7 @@ async function offAuto() {
   } catch { /* הדיסק לא מחובר - לא מציגים שגיאה */ }
 }
 async function viewOffline() {
-  document.title = 'עותק לדיסק און קי · BRETLER';
+  setTitle('עותק לדיסק און קי');
   const can = !!window.showDirectoryPicker;
   const dir = can ? await offHandle() : null;
   const last = LS.get('offline.last', null);
@@ -1574,6 +1631,9 @@ async function viewOffline() {
 $('#qs').onsubmit = (e) => { e.preventDefault(); const v = $('#qsIn').value.trim(); if (v) go('#/search?' + new URLSearchParams({ q: v })); };
 
 (async () => {
+  applyTexts();
+  const tl = loadTexts();
+  if (!T.site_name) await tl;
   if (session) { try { const r = await api(null, { op: 'me' }); if (r.user) await setMe(r.user); } catch {} }
   route();
   offAuto();
