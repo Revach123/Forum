@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>BRETLER - עותק לא מקוון</title>
+<!-- עותק לא מקוון של הפורום BRETLER. נפתח מהדיסק און קי בלחיצה כפולה, בלי אינטרנט.
+     הנתונים: forum-data.js (העדכון האחרון) ו-forum-prev.js (העדכון שלפניו - להצגת השינויים).
+     העדכון: מהאתר (בדף הפורום: #/offline) או בהרצת update-forum.cmd מהדיסק במחשב עם אינטרנט. -->
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4efe4; --paper:#fffdf8; --paper2:#faf5ea; --line:#e4d9c3; --line2:#efe6d3;
+  --ink:#2b2418; --muted:#7a6d58; --faint:#a3967f;
+  --brand:#1f3a5f; --brand2:#2c5282; --gold:#b8892b; --gold-soft:#f6ecd2;
+  --ok:#2f7d4f; --bad:#b23b3b; --new:#dc2626; --edit:#b45309; --mark:#fde68a;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 4px 14px rgba(60,40,10,.05);
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#15181d; --paper:#1d2128; --paper2:#232831; --line:#333a45; --line2:#2a3039;
+  --ink:#e9e4d8; --muted:#a59c8b; --faint:#7d7566;
+  --brand:#8fb3e0; --brand2:#a9c6ec; --gold:#d6aa4f; --gold-soft:#3a3222; --mark:#7a5d12; --shadow:0 1px 2px rgba(0,0,0,.3);
+}}
+body{font-family:'Segoe UI',Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh}
+a{color:var(--brand2);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit}
+.serif{font-family:'David','Times New Roman',serif}
+.top{background:linear-gradient(180deg,#1f3a5f,#18304f);color:#fff;border-bottom:3px solid var(--gold)}
+.top-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{color:#fff!important;text-decoration:none!important;display:flex;align-items:baseline;gap:10px}
+.logo b{font-family:'David','Times New Roman',serif;font-weight:900;font-size:1.8rem;letter-spacing:.14em;direction:ltr}
+.logo small{color:#e9d9a8;font-size:.82rem}
+.qs{flex:1;min-width:180px;display:flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;overflow:hidden}
+.qs input{flex:1;background:none;border:0;padding:7px 12px;color:#fff;outline:none;min-width:0}
+.qs input::placeholder{color:#c9d3e2}
+.qs button{background:none;border:0;color:#fff;padding:0 12px;cursor:pointer}
+.sync{font-size:.8rem;color:#e9d9a8}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:10px}
+.crumbs a{color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px}
+.card-h{padding:10px 16px;border-bottom:1px solid var(--line);background:var(--paper2);border-radius:12px 12px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card-h h2,.card-h h3{font-family:'David','Times New Roman',serif;font-size:1.2rem;color:var(--brand)}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.news{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 16px;background:var(--gold-soft);border:1px solid #ead9ad;border-radius:12px;margin-bottom:16px}
+.news b{color:var(--brand)}
+.chip{display:inline-flex;gap:4px;align-items:center;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:600;background:var(--paper);border:1px solid var(--line)}
+.chip.new{color:var(--new);border-color:#fca5a5}
+.chip.edit{color:var(--edit);border-color:#fcd34d}
+.chip.gone{color:var(--muted)}
+.btn{display:inline-block;background:var(--brand);color:#fff!important;border-radius:9px;padding:6px 14px;font-size:.9rem;text-decoration:none!important;border:0;cursor:pointer}
+.frow{display:grid;grid-template-columns:46px 1fr 80px 80px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.frow:last-child{border-bottom:0}
+.ficon{width:40px;height:40px;border-radius:11px;background:var(--gold-soft);display:grid;place-items:center;font-size:1.25rem}
+.fname{font-family:'David','Times New Roman',serif;font-weight:700;font-size:1.15rem;color:var(--brand)}
+.fdesc{color:var(--muted);font-size:.86rem}
+.num{text-align:center;font-size:.82rem;color:var(--muted)}
+.num b{display:block;color:var(--ink);font-size:1.02rem}
+.trow{padding:10px 16px;border-bottom:1px solid var(--line2)}
+.trow:last-child{border-bottom:0}
+.ttitle{font-weight:600;color:var(--ink)}
+.tsub{font-size:.79rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.tag{background:var(--gold-soft);color:#7a5a17;border:1px solid #ead9ad;border-radius:999px;padding:0 9px;font-size:.74rem}
+@media (prefers-color-scheme: dark){.tag{color:#e8c977;border-color:#5a4a28}.news{border-color:#5a4a28}}
+.thead{padding:14px 18px}
+.thead h1{font-family:'David','Times New Roman',serif;font-size:1.6rem;line-height:1.3}
+.post{border-top:1px solid var(--line);padding:12px 18px}
+.post.is-new{border-inline-start:4px solid var(--new);background:linear-gradient(90deg,transparent,rgba(220,38,38,.05))}
+.post.is-edit{border-inline-start:4px solid var(--edit)}
+.phead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--faint);margin-bottom:6px}
+.phead b{color:var(--ink);font-size:.92rem}
+.pbody{font-size:1.02rem;line-height:1.85;overflow-wrap:anywhere}
+.pbody blockquote{border-inline-start:3px solid var(--gold);background:var(--paper2);padding:6px 12px;margin:6px 0 10px;border-radius:0 8px 8px 0;font-size:.93rem;color:var(--muted)}
+.pbody .src{background:var(--gold-soft);border:1px solid #ead9ad;border-radius:6px;padding:0 7px;font-size:.9em}
+.pbody .big{font-family:'David','Times New Roman',serif;font-size:1.15em;font-weight:700}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+.day{padding:8px 16px;background:var(--paper2);border-bottom:1px solid var(--line);font-weight:600;color:var(--brand);font-size:.9rem}
+.ch{padding:10px 16px;border-bottom:1px solid var(--line2)}
+.ch .snip{font-size:.9rem;color:var(--ink);margin-top:3px}
+.help{padding:14px 18px;line-height:1.9}
+.help ol{padding-inline-start:22px}
+.help code{background:var(--paper2);border:1px solid var(--line);border-radius:5px;padding:0 6px;direction:ltr;unicode-bidi:embed}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg a{border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:.84rem;color:var(--muted);background:var(--paper)}
+.seg a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.foot{text-align:center;color:var(--faint);font-size:.78rem;padding:20px}
+@media(max-width:640px){.frow{grid-template-columns:40px 1fr}.frow .num{display:none}.top-in{gap:8px}.logo b{font-size:1.5rem}}
+@media print{.top,.news,.foot{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="#/"><b>BRETLER</b><small>עותק לא מקוון</small></a>
+  <form class="qs" id="qs"><input id="qsIn" placeholder="חיפוש בכל ההודעות..." aria-label="חיפוש"><button aria-label="חפש">🔍</button></form>
+  <span class="sync" id="sync"></span>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="foot">עותק לא מקוון של BRETLER · לעדכון: לחברו למחשב עם אינטרנט ולהריץ את <b>update-forum.cmd</b> מהדיסק, או לפתוח את הפורום באתר ← "עותק לדיסק און קי"</div>
+
+<script src="forum-data.js"></script>
+<script src="forum-prev.js"></script>
+<script>
+(() => {
+'use strict';
+const D = window.BRETLER_DATA, P = window.BRETLER_PREV;
+const $ = (s) => document.querySelector(s);
+const app = $('#app');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+if (!D) {
+  app.innerHTML = `<div class="card"><div class="card-h"><h2>אין עדיין נתונים בדיסק</h2></div><div class="help">
+    הקובץ <code>forum-data.js</code> לא נמצא ליד הקובץ הזה. כדי ליצור אותו:
+    <ol><li>לחבר את הדיסק און קי למחשב עם אינטרנט.</li>
+    <li>ללחוץ לחיצה כפולה על <code>update-forum.cmd</code> שבדיסק (Windows), <b>או</b> לפתוח את הפורום באתר, ללחוץ למטה על "עותק לדיסק און קי" ולבחור את הדיסק.</li>
+    <li>לפתוח שוב את הקובץ הזה.</li></ol></div></div>`;
+  return;
+}
+
+// ── תאריכים (עברי + לועזי) ──
+function gem(n) {
+  const L = [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ'], [10, 'י'], [9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']];
+  let s = ''; n %= 1000;
+  for (const [v, c] of L) { while (n >= v) { if (n === 15) { s += 'טו'; n = 0; break; } if (n === 16) { s += 'טז'; n = 0; break; } s += c; n -= v; } }
+  return s.length > 1 ? s.slice(0, -1) + '"' + s.slice(-1) : s + "'";
+}
+let hebFmt = null; try { hebFmt = new Intl.DateTimeFormat('he-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+function heb(d) {
+  if (!hebFmt) return '';
+  const o = {}; for (const p of hebFmt.formatToParts(d)) o[p.type] = p.value;
+  return `${gem(+o.day)} ${String(o.month || '').replace(/^ב/, '')} ${gem(+o.year)}`;
+}
+const greg = new Intl.DateTimeFormat('he', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const gday = new Intl.DateTimeFormat('he', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const when = (ts) => { const d = new Date(ts * 1000); return `<span title="${esc(greg.format(d))}">${esc(heb(d) || greg.format(d))} · ${esc(greg.format(d).split(' ').pop())}</span>`; };
+
+// ── עיצוב טקסט (כמו בפורום) ──
+function fmt(src, terms) {
+  const lines = String(src || '').split('\n'); let out = '', quote = [];
+  const inline = (s) => hl(esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(.+?)\]\]/g, '<span class="src">$1</span>'), terms);
+  const flush = () => { if (quote.length) { out += '<blockquote>' + quote.map(inline).join('<br>') + '</blockquote>'; quote = []; } };
+  for (const ln of lines) {
+    if (/^>\s?/.test(ln)) { quote.push(ln.replace(/^>\s?/, '')); continue; }
+    flush();
+    out += /^##\s+/.test(ln) ? '<div class="big">' + inline(ln.replace(/^##\s+/, '')) + '</div>' : inline(ln) + '<br>';
+  }
+  flush(); return out.replace(/(<br>)+$/, '');
+}
+function hl(html, terms) {
+  if (!terms || !terms.length) return html;
+  const re = new RegExp('(' + terms.map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g');
+  return html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, txt) => tag || txt.replace(re, '<mark>$1</mark>'));
+}
+const plain = (s) => String(s || '').replace(/\*\*|\[\[|\]\]|^##\s+|^>\s?/gm, '').replace(/\s+/g, ' ');
+const snip = (s, n = 220) => { const t = plain(s); return t.length > n ? t.slice(0, n) + '…' : t; };
+
+// ── אינדקסים ──
+const forums = new Map(D.forums.map((f) => [f.id, f]));
+const threads = new Map(D.threads.map((t) => [t.id, t]));
+const postsBy = new Map();
+for (const p of D.posts) { if (!postsBy.has(p.thread_id)) postsBy.set(p.thread_id, []); postsBy.get(p.thread_id).push(p); }
+
+// ── השוואה לעדכון הקודם ──
+const C = { newThreads: new Set(), newPosts: new Set(), edited: new Set(), gonePosts: [], goneThreads: [] };
+if (P && P.hash !== D.hash) {
+  const pp = new Map(P.posts.map((p) => [p.id, p]));
+  const pt = new Set(P.threads.map((t) => t.id));
+  for (const t of D.threads) if (!pt.has(t.id)) C.newThreads.add(t.id);
+  for (const p of D.posts) {
+    const o = pp.get(p.id);
+    if (!o) C.newPosts.add(p.id);
+    else if (o.body !== p.body) C.edited.add(p.id);
+  }
+  const cur = new Set(D.posts.map((p) => p.id));
+  for (const p of P.posts) if (!cur.has(p.id)) C.gonePosts.push(p);
+  for (const t of P.threads) if (!threads.has(t.id)) C.goneThreads.push(t);
+}
+const hasDiff = !!P && P.hash !== D.hash;
+const nChanges = C.newPosts.size + C.edited.size + C.gonePosts.length;
+const postState = (id) => C.newPosts.has(id) ? 'new' : C.edited.has(id) ? 'edit' : '';
+const threadChanged = (tid) => (postsBy.get(tid) || []).some((p) => postState(p.id));
+
+$('#sync').innerHTML = 'עודכן: ' + when(D.synced_at) + (P ? ' · העדכון הקודם: ' + when(P.synced_at) : '');
+
+function newsBar() {
+  if (!hasDiff) return P ? '' : `<div class="news">זה העדכון הראשון בדיסק. בעדכונים הבאים יוצגו כאן השינויים מאז העדכון הקודם.</div>`;
+  if (!nChanges && !C.goneThreads.length) return '';
+  return `<div class="news"><b>🔔 שינויים בעדכון האחרון:</b>
+    ${C.newThreads.size ? `<span class="chip new">${C.newThreads.size} דיונים חדשים</span>` : ''}
+    ${C.newPosts.size ? `<span class="chip new">${C.newPosts.size} הודעות חדשות</span>` : ''}
+    ${C.edited.size ? `<span class="chip edit">${C.edited.size} הודעות נערכו</span>` : ''}
+    ${C.gonePosts.length ? `<span class="chip gone">${C.gonePosts.length} הוסרו</span>` : ''}
+    <a class="btn" href="#/changes" style="margin-inline-start:auto">להצגת השינויים ←</a></div>`;
+}
+
+// ── תצוגות ──
+function viewHome() {
+  document.title = 'BRETLER - עותק לא מקוון';
+  const cnt = (fid) => { const ts = D.threads.filter((t) => t.forum === fid); return { t: ts.length, p: ts.reduce((s, t) => s + (postsBy.get(t.id) || []).length, 0), ch: ts.some((t) => threadChanged(t.id)) }; };
+  const rows = D.forums.map((f) => { const c = cnt(f.id); return `
+    <div class="frow"><div class="ficon">${esc(f.icon || '💬')}</div>
+      <div><a class="fname" href="#/f/${encodeURIComponent(f.id)}">${esc(f.name)}</a>${c.ch ? ' <span class="chip new">חדש</span>' : ''}<div class="fdesc">${esc(f.desc || '')}</div></div>
+      <div class="num"><b>${c.t}</b>דיונים</div><div class="num"><b>${c.p}</b>הודעות</div></div>`; }).join('');
+  const recent = [...D.threads].sort((a, b) => b.last_at - a.last_at).slice(0, 10).map(threadRow).join('');
+  app.innerHTML = `${newsBar()}
+    <div class="card"><div class="card-h"><h2>פורומים</h2><div class="seg"><a href="#/changes">🔔 שינויים</a><a href="#/timeline">🗓 כל הפעילות לפי תאריך</a></div></div>${rows}</div>
+    <div class="card"><div class="card-h"><h3>פעילות אחרונה</h3></div>${recent || '<div class="empty">אין דיונים</div>'}</div>`;
+}
+function threadRow(t) {
+  const f = forums.get(t.forum);
+  const n = (postsBy.get(t.id) || []).length;
+  return `<div class="trow"><a class="ttitle" href="#/t/${t.id}">${t.pinned ? '📌 ' : ''}${t.locked ? '🔒 ' : ''}${esc(t.title)}</a>
+    ${C.newThreads.has(t.id) ? '<span class="chip new">דיון חדש</span>' : threadChanged(t.id) ? '<span class="chip new">עודכן</span>' : ''}
+    <div class="tsub"><span>${esc(t.author)}</span><span>${when(t.created_at)}</span>${f ? `<a href="#/f/${encodeURIComponent(f.id)}">${esc(f.name)}</a>` : ''}<span>${n} הודעות</span>${(t.tags || []).map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}</div></div>`;
+}
+function viewForum(fid) {
+  const f = forums.get(fid); if (!f) return viewHome();
+  document.title = f.name + ' - BRETLER';
+  const list = D.threads.filter((t) => t.forum === fid).sort((a, b) => (b.pinned - a.pinned) || (b.last_at - a.last_at));
+  app.innerHTML = `<div class="crumbs"><a href="#/">ראשי</a> ‹ ${esc(f.name)}</div>${newsBar()}
+    <div class="card"><div class="card-h"><h2>${esc(f.icon || '')} ${esc(f.name)}</h2><span class="fdesc">${esc(f.desc || '')}</span></div>
+    ${list.map(threadRow).join('') || '<div class="empty">אין דיונים בפורום זה</div>'}</div>`;
+}
+function postHtml(p, i, terms) {
+  const st = postState(p.id);
+  return `<article class="post${st ? ' is-' + st : ''}" id="p${p.id}">
+    <div class="phead"><b>${esc(p.author)}</b><span>${when(p.created_at)}</span><span>#${i + 1}</span>
+      ${st === 'new' ? '<span class="chip new">חדש</span>' : st === 'edit' ? '<span class="chip edit">נערך</span>' : ''}
+      ${p.edited_at ? `<span>נערך ${when(p.edited_at)}</span>` : ''}${p.thanks ? `<span>👍 ${p.thanks}</span>` : ''}</div>
+    <div class="pbody">${fmt(p.body, terms)}</div></article>`;
+}
+function viewThread(id, anchor) {
+  const t = threads.get(id); if (!t) return viewHome();
+  const f = forums.get(t.forum);
+  const ps = postsBy.get(id) || [];
+  document.title = t.title + ' - BRETLER';
+  app.innerHTML = `<div class="crumbs"><a href="#/">ראשי</a> ‹ ${f ? `<a href="#/f/${encodeURIComponent(f.id)}">${esc(f.name)}</a> ‹ ` : ''}${esc(t.title)}</div>
+    <div class="card"><div class="thead"><h1>${esc(t.title)}</h1>
+      <div class="tsub"><span>${esc(t.author)}</span><span>${when(t.created_at)}</span><span>${ps.length} הודעות</span>${(t.tags || []).map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}</div></div>
+    ${ps.map((p, i) => postHtml(p, i)).join('')}</div>`;
+  const el = anchor && document.getElementById(anchor);
+  if (el) el.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+}
+function changeItem(p, kind) {
+  const t = threads.get(p.thread_id) || {};
+  const label = { new: '<span class="chip new">הודעה חדשה</span>', edit: '<span class="chip edit">נערכה</span>', gone: '<span class="chip gone">הוסרה</span>' }[kind] || '';
+  const title = kind === 'gone' ? esc(t.title || 'דיון שהוסר') : `<a href="#/t/${p.thread_id}/p${p.id}"><b>${esc(t.title || '')}</b></a>`;
+  return `<div class="ch">${label} ${title}<div class="tsub"><span>${esc(p.author)}</span><span>${when(p.edited_at && kind === 'edit' ? p.edited_at : p.created_at)}</span>${forums.get(t.forum) ? `<span>${esc(forums.get(t.forum).name)}</span>` : ''}</div>
+    <div class="snip">${esc(snip(p.body))}</div></div>`;
+}
+function viewChanges() {
+  document.title = 'שינויים - BRETLER';
+  let body;
+  if (!P) body = '<div class="empty">זה העדכון הראשון בדיסק, ולכן אין עדיין עם מה להשוות. בעדכון הבא יוצגו כאן כל השינויים.<br><a href="#/timeline">לכל הפעילות לפי תאריך ←</a></div>';
+  else if (!hasDiff || (!nChanges && !C.goneThreads.length)) body = `<div class="empty">לא היו שינויים בין העדכון הקודם (${when(P.synced_at)}) לעדכון האחרון.<br><a href="#/timeline">לכל הפעילות לפי תאריך ←</a></div>`;
+  else {
+    const byThread = new Map();
+    const add = (p, k) => { if (!byThread.has(p.thread_id)) byThread.set(p.thread_id, []); byThread.get(p.thread_id).push([p, k]); };
+    for (const p of D.posts) { const s = postState(p.id); if (s) add(p, s); }
+    const groups = [...byThread.entries()].sort((a, b) => Math.max(...b[1].map(([p]) => p.edited_at || p.created_at)) - Math.max(...a[1].map(([p]) => p.edited_at || p.created_at)));
+    body = groups.map(([tid, items]) => { const t = threads.get(tid) || {}; const f = forums.get(t.forum);
+      return `<div class="day">${C.newThreads.has(tid) ? '🆕 ' : ''}<a href="#/t/${tid}">${esc(t.title || '')}</a> <span class="fdesc">· ${esc(f ? f.name : '')} · ${items.length} שינויים</span></div>
+        ${items.map(([p, k]) => changeItem(p, k)).join('')}`; }).join('')
+      + (C.gonePosts.length ? `<div class="day">הוסרו מאז העדכון הקודם</div>${C.gonePosts.map((p) => changeItem(p, 'gone')).join('')}` : '');
+  }
+  app.innerHTML = `<div class="crumbs"><a href="#/">ראשי</a> ‹ שינויים</div>
+    <div class="card"><div class="card-h"><h2>🔔 מה השתנה בעדכון האחרון</h2><div class="seg"><a href="#/changes" class="on">שינויים</a><a href="#/timeline">כל הפעילות לפי תאריך</a></div></div>
+    ${P ? `<div class="tsub" style="padding:8px 16px">השוואה בין העדכון מ-${when(P.synced_at)} לעדכון מ-${when(D.synced_at)}</div>` : ''}${body}</div>`;
+  window.scrollTo(0, 0);
+}
+function viewTimeline() {
+  document.title = 'כל הפעילות - BRETLER';
+  const items = [...D.posts].sort((a, b) => b.created_at - a.created_at).slice(0, 300);
+  let h = '', last = '';
+  for (const p of items) {
+    const d = new Date(p.created_at * 1000), k = d.toDateString();
+    if (k !== last) { h += `<div class="day">${esc(heb(d))} · ${esc(gday.format(d))}</div>`; last = k; }
+    h += changeItem(p, postState(p.id));
+  }
+  app.innerHTML = `<div class="crumbs"><a href="#/">ראשי</a> ‹ כל הפעילות</div>
+    <div class="card"><div class="card-h"><h2>🗓 כל הפעילות לפי תאריך</h2><div class="seg"><a href="#/changes">שינויים</a><a href="#/timeline" class="on">כל הפעילות לפי תאריך</a></div></div>
+    ${h || '<div class="empty">אין הודעות</div>'}${D.posts.length > 300 ? '<div class="empty">מוצגות 300 ההודעות האחרונות</div>' : ''}</div>`;
+  window.scrollTo(0, 0);
+}
+function viewSearch(q) {
+  $('#qsIn').value = q;
+  const terms = [...new Set(q.split(/\s+/).filter(Boolean))];
+  const res = terms.length ? D.posts.filter((p) => { const t = threads.get(p.thread_id); const s = p.body + ' ' + (t ? t.title : ''); return terms.every((w) => s.includes(w)); }).sort((a, b) => b.created_at - a.created_at) : [];
+  app.innerHTML = `<div class="crumbs"><a href="#/">ראשי</a> ‹ חיפוש</div>
+    <div class="card"><div class="card-h"><h2>🔍 תוצאות עבור "${esc(q)}"</h2><span class="fdesc">${res.length} הודעות</span></div>
+    ${res.slice(0, 200).map((p) => { const t = threads.get(p.thread_id) || {};
+      return `<div class="ch"><a href="#/t/${p.thread_id}/p${p.id}"><b>${hl(esc(t.title || ''), terms)}</b></a><div class="tsub"><span>${esc(p.author)}</span><span>${when(p.created_at)}</span></div>
+      <div class="snip">${hl(esc(snip(p.body, 300)), terms)}</div></div>`; }).join('') || '<div class="empty">לא נמצאו תוצאות</div>'}</div>`;
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [path, qs] = h.split('?');
+  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  if (parts[0] === 'f') return viewForum(parts[1]);
+  if (parts[0] === 't') return viewThread(+parts[1], parts[2]);
+  if (parts[0] === 'changes') return viewChanges();
+  if (parts[0] === 'timeline') return viewTimeline();
+  if (parts[0] === 'search') return viewSearch(new URLSearchParams(qs || '').get('q') || '');
+  viewHome(); window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+$('#qs').onsubmit = (e) => { e.preventDefault(); const v = $('#qsIn').value.trim(); if (v) location.hash = '#/search?' + new URLSearchParams({ q: v }); };
+route();
+})();
+</script>
+</body>
+</html>

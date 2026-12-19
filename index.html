@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="./favicon.png?v=1">
+<title>BRETLER</title>
+<style>
+@font-face{font-family:'Frank Ruhl Libre';font-weight:400;font-display:swap;src:url('/fonts/FrankRuhlLibre-Regular.woff2') format('woff2');}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:500;font-display:swap;src:url('/fonts/FrankRuhlLibre-Medium.woff2') format('woff2');}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:700;font-display:swap;src:url('/fonts/FrankRuhlLibre-Bold.woff2') format('woff2');}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:900;font-display:swap;src:url('/fonts/FrankRuhlLibre-Black.woff2') format('woff2');}
+@font-face{font-family:'Heebo';font-weight:300;font-display:swap;src:url('/fonts/Heebo-Light.woff2') format('woff2');}
+@font-face{font-family:'Heebo';font-weight:400;font-display:swap;src:url('/fonts/Heebo-Regular.woff2') format('woff2');}
+@font-face{font-family:'Heebo';font-weight:500;font-display:swap;src:url('/fonts/Heebo-Medium.woff2') format('woff2');}
+@font-face{font-family:'Heebo';font-weight:600;font-display:swap;src:url('/fonts/Heebo-SemiBold.woff2') format('woff2');}
+@font-face{font-family:'Heebo';font-weight:700;font-display:swap;src:url('/fonts/Heebo-Bold.woff2') format('woff2');}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4efe4; --paper:#fffdf8; --paper2:#faf5ea; --line:#e4d9c3; --line2:#efe6d3;
+  --ink:#2b2418; --muted:#7a6d58; --faint:#a3967f;
+  --brand:#1f3a5f; --brand2:#2c5282; --gold:#b8892b; --gold-soft:#f6ecd2;
+  --ok:#2f7d4f; --bad:#b23b3b; --mark:#fde68a;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 4px 14px rgba(60,40,10,.05);
+  --fs:16px;
+}
+[data-theme=dark]{
+  --bg:#15181d; --paper:#1d2128; --paper2:#232831; --line:#333a45; --line2:#2a3039;
+  --ink:#e9e4d8; --muted:#a59c8b; --faint:#7d7566;
+  --brand:#8fb3e0; --brand2:#a9c6ec; --gold:#d6aa4f; --gold-soft:#3a3222;
+  --mark:#7a5d12; --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+html{font-size:var(--fs)}
+body{font-family:'Heebo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh}
+a{color:var(--brand2);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+.serif{font-family:'Frank Ruhl Libre',serif}
+
+/* ── Header ── */
+.top{background:linear-gradient(180deg,#1f3a5f,#18304f);color:#fff;border-bottom:3px solid var(--gold)}
+[data-theme=dark] .top{background:linear-gradient(180deg,#111827,#0d1420)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:baseline;gap:10px;color:#fff;text-decoration:none!important}
+.logo b{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:1.9rem;letter-spacing:.14em;direction:ltr}
+.logo small{color:#e9d9a8;font-size:.82rem;font-weight:300}
+.qsearch{flex:1;min-width:200px;display:flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;overflow:hidden}
+.qsearch input{flex:1;background:none;border:0;padding:8px 12px;color:#fff;outline:none}
+.qsearch input::placeholder{color:#c9d3e2}
+.qsearch button{background:none;border:0;color:#fff;padding:0 12px;cursor:pointer}
+.qsearch a{color:#e9d9a8;font-size:.78rem;align-self:center;padding:0 10px;white-space:nowrap}
+.tools{display:flex;gap:6px;align-items:center}
+.tbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:.85rem}
+.tbtn:hover{background:rgba(255,255,255,.2)}
+.me{font-size:.85rem;color:#e9d9a8;cursor:pointer}
+
+/* ── Layout ── */
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumbs a{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.card-h{padding:10px 16px;border-bottom:1px solid var(--line);background:var(--paper2);border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-h h2,.card-h h3{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:1.1rem;color:var(--brand)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;border:0;border-radius:9px;padding:8px 16px;cursor:pointer;font-weight:500;text-decoration:none!important;font-size:.92rem}
+[data-theme=dark] .btn{color:#10141a}
+.btn:hover{filter:brightness(1.1)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.ghost{background:transparent;color:var(--brand2);border:1px solid var(--line)}
+.btn.sm{padding:4px 10px;font-size:.82rem}
+.btn:disabled{opacity:.55;cursor:default}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.err{background:#fdecec;color:var(--bad);border:1px solid #f3c4c4;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+[data-theme=dark] .err{background:#3a1f1f;border-color:#5a2c2c}
+
+/* ── Forums list ── */
+.frow{display:grid;grid-template-columns:52px 1fr 90px 90px 230px;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line2)}
+.frow:last-child{border-bottom:0}
+.frow:hover{background:var(--paper2)}
+.ficon{width:44px;height:44px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;font-size:1.35rem}
+.fname{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:1.15rem;color:var(--brand)}
+.fdesc{color:var(--muted);font-size:.86rem}
+.num{text-align:center;font-size:.85rem;color:var(--muted)}
+.num b{display:block;color:var(--ink);font-size:1.05rem;font-weight:600}
+.flast{font-size:.82rem;color:var(--muted);overflow:hidden}
+.flast a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+@media(max-width:760px){.frow{grid-template-columns:44px 1fr}.frow .num,.frow .flast{display:none}.ficon{width:38px;height:38px}}
+
+/* ── Sidebar ── */
+.side .card{margin-bottom:16px}
+.slist{list-style:none}
+.slist li{padding:9px 16px;border-bottom:1px solid var(--line2);font-size:.88rem}
+.slist li:last-child{border-bottom:0}
+.slist .meta{color:var(--faint);font-size:.78rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:12px 6px}
+.stats b{display:block;font-size:1.25rem;color:var(--brand);font-family:'Frank Ruhl Libre',serif}
+.stats span{font-size:.78rem;color:var(--muted)}
+.tagcloud{padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px}
+
+/* ── Tags ── */
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--gold-soft);color:#7a5a17;border:1px solid #ead9ad;border-radius:999px;padding:1px 10px;font-size:.76rem;cursor:pointer;text-decoration:none!important;white-space:nowrap}
+[data-theme=dark] .tag{color:#e8c977;border-color:#5a4a28}
+.tag:hover{filter:brightness(.96)}
+.tag.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.tag i{font-style:normal;opacity:.65;font-size:.7rem}
+
+/* ── Thread list ── */
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-wrap:wrap}
+.seg button{background:var(--paper);border:0;border-inline-start:1px solid var(--line);padding:5px 11px;cursor:pointer;font-size:.83rem;color:var(--muted)}
+.seg button:first-child{border-inline-start:0}
+.seg button.on{background:var(--brand);color:#fff}
+[data-theme=dark] .seg button.on{color:#10141a}
+.finput{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:5px 10px;font-size:.85rem}
+.trow{display:grid;grid-template-columns:34px 1fr 78px 78px 170px;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line2)}
+.trow:hover{background:var(--paper2)}
+.trow.pinned{background:linear-gradient(90deg,transparent,var(--gold-soft))}
+.tstate{font-size:1.1rem;text-align:center;color:var(--faint)}
+.ttitle{font-weight:600;font-size:1rem;color:var(--ink)}
+.ttitle:hover{color:var(--brand2)}
+.tsub{font-size:.79rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.tsnip{font-size:.82rem;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:2px}
+.badge{font-size:.68rem;border-radius:5px;padding:0 6px;font-weight:600}
+.badge.new{background:#dc2626;color:#fff}
+.badge.hot{background:#f59e0b;color:#fff}
+.badge.lock{background:var(--line);color:var(--muted)}
+.tlast{font-size:.8rem;color:var(--muted);line-height:1.35}
+.tlast b{color:var(--ink);font-weight:500}
+@media(max-width:760px){.trow{grid-template-columns:26px 1fr}.trow .num,.trow .tlast{display:none}}
+.pager{display:flex;gap:4px;justify-content:center;padding:12px;flex-wrap:wrap}
+.pager button{min-width:34px;border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:3px 8px;cursor:pointer}
+.pager button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* ── Thread view ── */
+.thead{padding:16px 18px}
+.thead h1{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:1.65rem;line-height:1.3;color:var(--ink)}
+.thead .tsub{margin-top:6px;font-size:.85rem}
+.modbar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 18px;border-top:1px dashed var(--line);background:var(--paper2)}
+.post{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--line)}
+.post:target,.post.flash{animation:flash 2.2s}
+@keyframes flash{0%,40%{background:var(--gold-soft)}100%{background:transparent}}
+.pauth{padding:16px 12px;background:var(--paper2);border-inline-end:1px solid var(--line2);text-align:center}
+.ava{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;color:#fff;font-weight:700;font-size:1.3rem;font-family:'Frank Ruhl Libre',serif}
+.pname{font-weight:600;font-size:.92rem;word-break:break-word}
+.prank{font-size:.72rem;color:var(--gold);font-weight:600}
+.pcount{font-size:.72rem;color:var(--faint)}
+.op{display:inline-block;background:var(--brand);color:#fff;font-size:.66rem;border-radius:4px;padding:0 6px;margin-top:3px}
+[data-theme=dark] .op{color:#10141a}
+.pmain{padding:12px 18px 10px;min-width:0;display:flex;flex-direction:column}
+.phead{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--faint);border-bottom:1px solid var(--line2);padding-bottom:6px;margin-bottom:10px;flex-wrap:wrap}
+.phead a{color:var(--faint)}
+.pbody{font-size:1.02rem;line-height:1.85;word-wrap:break-word;overflow-wrap:anywhere;flex:1}
+.pbody.deleted{color:var(--faint);font-style:italic}
+.pbody blockquote{border-inline-start:3px solid var(--gold);background:var(--paper2);padding:6px 12px;margin:6px 0 10px;border-radius:0 8px 8px 0;font-size:.93rem;color:var(--muted)}
+.pbody blockquote .qwho{font-size:.78rem;font-weight:600;color:var(--gold);display:block}
+.pbody .src{display:inline-block;background:var(--gold-soft);border:1px solid #ead9ad;color:#6b4e12;border-radius:6px;padding:0 7px;font-size:.88em;font-family:'Frank Ruhl Libre',serif;font-weight:500}
+[data-theme=dark] .pbody .src{color:#e8c977;border-color:#5a4a28}
+.pbody .big{font-family:'Frank Ruhl Libre',serif;font-size:1.12em;font-weight:500}
+.pbody mark,.sres mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.pedited{font-size:.74rem;color:var(--faint);margin-top:6px}
+.pact{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid var(--line2)}
+.pact button{background:none;border:1px solid transparent;border-radius:7px;padding:2px 9px;cursor:pointer;font-size:.8rem;color:var(--muted)}
+.pact button:hover{border-color:var(--line);background:var(--paper2);color:var(--ink)}
+.pact .thx.on{color:var(--ok);font-weight:600}
+@media(max-width:640px){
+  .post{grid-template-columns:1fr}
+  .pauth{display:flex;gap:10px;align-items:center;text-align:start;padding:8px 12px;border-inline-end:0;border-bottom:1px solid var(--line2)}
+  .ava{width:34px;height:34px;font-size:.95rem;margin:0}
+  .pauth .meta{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+}
+
+/* ── Editor ── */
+.editor{padding:16px 18px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.inp{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:8px 12px;outline:none}
+.inp:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(44,82,130,.12)}
+textarea.inp{min-height:180px;resize:vertical;line-height:1.8;font-size:1rem}
+.etool{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.etool button{border:1px solid var(--line);background:var(--paper2);border-radius:7px;padding:2px 10px;cursor:pointer;font-size:.82rem}
+.etool button:hover{background:var(--gold-soft)}
+.ehint{font-size:.75rem;color:var(--faint);margin-top:4px}
+.preview{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin-top:8px;background:var(--paper2)}
+.qbox{border-inline-start:3px solid var(--gold);background:var(--paper2);padding:6px 12px;border-radius:0 8px 8px 0;font-size:.86rem;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.qbox button{background:none;border:0;cursor:pointer;color:var(--bad)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.tagpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--paper)}
+.tagpick input{border:0;outline:none;background:none;flex:1;min-width:120px;padding:2px 4px}
+.tagpick .tag button{background:none;border:0;cursor:pointer;color:inherit;font-size:.9em;padding:0 0 0 2px}
+.sugg{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.sugg .tag{background:transparent}
+
+/* ── Search page ── */
+.sform{padding:14px 18px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px 14px}
+.sform .full{grid-column:1/-1}
+@media(max-width:760px){.sform{grid-template-columns:1fr}}
+.radios{display:flex;gap:4px;flex-wrap:wrap}
+.radios label{border:1px solid var(--line);border-radius:8px;padding:3px 10px;cursor:pointer;font-size:.84rem;color:var(--muted);background:var(--paper)}
+.radios input{display:none}
+.radios input:checked+span{color:var(--brand);font-weight:600}
+.radios label:has(input:checked){border-color:var(--brand2);background:var(--paper2)}
+.sres{padding:12px 18px;border-top:1px solid var(--line2)}
+.sres .stitle{font-weight:600}
+.sres .sbody{font-size:.92rem;color:var(--ink);margin-top:4px;line-height:1.7}
+.sres .tsub{margin-top:4px}
+.scount{padding:8px 18px;font-size:.86rem;color:var(--muted);border-top:1px solid var(--line)}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:9px 18px;border-radius:10px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+.loading{padding:30px;text-align:center;color:var(--faint)}
+/* ── ניהול ── */
+.adminbar{background:#7a1f1f;color:#fff;font-size:.85rem}
+.adminbar .in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.adminbar a,.adminbar button{color:#ffe7a8;background:none;border:0;cursor:pointer;font-size:.85rem}
+.arow{display:grid;grid-template-columns:auto 64px 1fr 2fr auto;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line2)}
+.arow .inp{padding:6px 10px}
+.arow .ord{display:flex;flex-direction:column;gap:2px}
+.arow .ord button{border:1px solid var(--line);background:var(--paper2);border-radius:5px;cursor:pointer;font-size:.7rem;padding:0 6px;line-height:1.5}
+.arow .acts{display:flex;gap:6px;flex-wrap:wrap}
+.arow .cnt{grid-column:3/-1;font-size:.78rem;color:var(--faint);margin-top:-4px}
+.delbox{grid-column:1/-1;background:#fdecec;border:1px solid #f3c4c4;border-radius:9px;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.88rem}
+[data-theme=dark] .delbox{background:#3a1f1f;border-color:#5a2c2c}
+@media(max-width:760px){.arow{grid-template-columns:auto 56px 1fr}.arow .inp.d{grid-column:2/-1}.arow .acts{grid-column:1/-1}.arow .cnt{grid-column:1/-1}}
+.foot a{color:var(--faint)}
+.login{max-width:460px;margin:30px auto}
+.urow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line2)}
+.urow .uemail{font-size:.9rem;color:var(--muted);text-align:right;word-break:break-all}
+.urow .acts{display:flex;gap:6px}
+.urow .cnt{grid-column:1/-1;font-size:.78rem;color:var(--faint);margin-top:-4px}
+@media(max-width:640px){.urow{grid-template-columns:1fr 1fr}.urow .acts{grid-column:1/-1}}
+.login .inp.code{font-size:1.6rem;letter-spacing:.5em;text-align:center}
+.remember{display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--muted);margin-bottom:14px;cursor:pointer}
+.atabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.atabs a{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 14px;color:var(--muted);font-size:.9rem;text-decoration:none!important}
+.atabs a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+[data-theme=dark] .atabs a.on{color:#10141a}
+.task{border-top:1px solid var(--line);padding:14px 18px}
+.task-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.task-h b{font-size:1.02rem}
+.st{font-size:.74rem;border-radius:6px;padding:1px 8px;font-weight:600;white-space:nowrap}
+.st-pending{background:#e0e7ff;color:#3730a3}.st-working{background:#fef3c7;color:#92400e}.st-review{background:#fde68a;color:#78350f}
+.st-approved{background:#cffafe;color:#155e75}.st-done{background:#dcfce7;color:#166534}.st-needs_info{background:#fee2e2;color:#991b1b}
+.st-failed{background:#fecaca;color:#7f1d1d}.st-cancelled{background:var(--line);color:var(--muted)}
+.msgs{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.msg{border-radius:10px;padding:7px 12px;font-size:.9rem;max-width:92%;line-height:1.7}
+.msg.admin{background:var(--paper2);border:1px solid var(--line);align-self:flex-start}
+.msg.agent{background:#eef4fb;border:1px solid #cfe0f3;align-self:flex-end}
+[data-theme=dark] .msg.agent{background:#1c2a3b;border-color:#2c4460}
+.msg .who{font-size:.72rem;color:var(--faint);display:block}
+.task-meta{font-size:.78rem;color:var(--faint);margin-top:6px;direction:rtl}
+.task-meta code{direction:ltr;unicode-bidi:embed;background:var(--paper2);padding:0 5px;border-radius:4px}
+.task-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:flex-start}
+.task.asking{background:linear-gradient(90deg,transparent,#fef2f2)}
+[data-theme=dark] .task.asking{background:linear-gradient(90deg,transparent,#3a1f1f)}
+.tinstr{margin-top:8px;font-size:.92rem;border-inline-start:3px solid var(--brand2);padding:2px 10px;color:var(--ink)}
+.tsec{margin-top:10px;border:1px solid var(--line2);border-radius:10px;padding:8px 12px;background:var(--paper)}
+.tsec-h{font-weight:600;font-size:.86rem;color:var(--brand);margin-bottom:6px}
+.prog{display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:9px;background:var(--line2);border-radius:99px;overflow:hidden}
+.prog-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#d9a93f);border-radius:99px}
+.prog b{font-size:.82rem;min-width:36px}
+.qa{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.msg.k-question{border-color:#f3c4c4;background:#fdf2f2}
+[data-theme=dark] .msg.k-question{background:#3a1f1f;border-color:#5a2c2c}
+.msg.k-note{border-style:dashed}
+.tstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 16px;border-bottom:1px solid var(--line2);background:var(--paper)}
+.tstat-l{font-weight:600;font-size:.84rem;color:var(--brand)}
+.tstat .prog{flex:1;min-width:140px}
+.qnote{padding:8px 16px;background:#fdf2f2;color:#9b2c2c;font-size:.9rem;border-bottom:1px solid #f3c4c4}
+[data-theme=dark] .qnote{background:#3a1f1f;color:#f3c4c4;border-color:#5a2c2c}
+.bub.k-question{border-color:#f3c4c4;background:#fdf2f2}
+[data-theme=dark] .bub.k-question{background:#3a1f1f;border-color:#5a2c2c}
+.bub.k-note{border-style:dashed}
+.tall{margin-top:10px;font-size:.88rem}
+.tall summary{cursor:pointer;color:var(--muted)}
+.task-act textarea{flex:1;min-width:220px;min-height:38px;resize:vertical}
+.foot{text-align:center;color:var(--faint);font-size:.78rem;padding:24px}
+.steps{padding-inline-start:22px;line-height:1.9}
+.steps code,.okline code{direction:ltr;unicode-bidi:embed;background:var(--paper2);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.okline{background:#dcfce7;color:#166534;border:1px solid #bbf7d0;border-radius:9px;padding:8px 12px;margin:10px 0}
+[data-theme=dark] .okline{background:#14321f;color:#a7f3c0;border-color:#1f4d30}
+/* ── ניהול דיונים בתוך פורום ── */
+.tadm{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.tadm button{border:1px solid var(--line);background:var(--paper2);border-radius:6px;padding:0 8px;cursor:pointer;font-size:.76rem;color:var(--muted);line-height:1.7}
+.tadm button:hover{color:var(--ink);border-color:var(--brand2)}
+.tadm button.bad{color:var(--bad)}
+.tsel{width:17px;height:17px;cursor:pointer;accent-color:var(--brand)}
+.bulk{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);background:#fff4e5;font-size:.86rem}
+[data-theme=dark] .bulk{background:#2e2615}
+.trename{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.trename .inp{flex:1;min-width:200px;padding:4px 10px}
+/* ── קבצים מצורפים ── */
+.att{display:inline-flex;align-items:center;gap:6px;background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:2px 10px;margin:2px 0;font-size:.9rem;color:var(--brand2);text-decoration:none!important;max-width:100%;overflow-wrap:anywhere}
+.att:hover{border-color:var(--brand2)}
+.att-img{display:inline-block;margin:4px 0;max-width:100%}
+.att-img img{display:block;max-width:min(100%,520px);height:auto;border-radius:8px;border:1px solid var(--line)}
+.att-img span{display:block;font-size:.75rem;color:var(--faint)}
+.dropping{outline:2px dashed var(--gold);outline-offset:2px}
+.attbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.attbar button{border:1px solid var(--line);background:var(--paper2);border-radius:7px;padding:2px 10px;cursor:pointer;font-size:.82rem}
+/* ── צ'אט עם הסוכן ── */
+.agent-grid{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.agent-grid{grid-template-columns:1fr}.agent-grid.has-chat .convs{display:none}.agent-grid:not(.has-chat) .nochat{display:none}}
+@media(min-width:901px){.chat .back{display:none}}
+.back{font-size:.82rem;color:var(--muted)}
+.conv{display:block;padding:10px 16px;border-bottom:1px solid var(--line2);color:var(--ink);text-decoration:none!important}
+.conv:hover{background:var(--paper2)}
+.conv.on{background:var(--gold-soft);border-inline-start:4px solid var(--gold)}
+.conv-t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.conv-t b{font-size:.95rem;overflow-wrap:anywhere}
+.conv-time{font-size:.72rem;color:var(--faint);white-space:nowrap}
+.conv-s{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px}
+.conv-last{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.dot{width:9px;height:9px;border-radius:50%;background:#dc2626;display:inline-block}
+.chat-acts{display:flex;gap:6px;flex-wrap:wrap}
+.chat code.ltr{direction:ltr;unicode-bidi:embed;background:var(--paper2);padding:0 5px;border-radius:4px;font-size:.78rem}
+.bubs{padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.bub{max-width:min(82%,680px);border-radius:14px;padding:8px 14px;line-height:1.75;font-size:.94rem;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.bub.admin{align-self:flex-end;background:#dcf3e4;border:1px solid #bfe3cb;border-start-end-radius:4px}
+.bub.agent{align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-start-start-radius:4px}
+[data-theme=dark] .bub.admin{background:#173826;border-color:#24543a}
+.bub-who{display:block;font-size:.72rem;color:var(--faint);margin-bottom:2px}
+.bub-body blockquote{border-inline-start:3px solid var(--gold);padding:2px 10px;margin:2px 0 6px;color:var(--muted);font-size:.88rem;background:rgba(0,0,0,.03);border-radius:0 6px 6px 0}
+.bub-reply{background:none;border:0;color:var(--brand2);cursor:pointer;font-size:.78rem;padding:2px 0;margin-top:2px}
+.typing{align-self:flex-start;font-size:.8rem;color:var(--faint);font-style:italic}
+.composer{padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.composer textarea.inp{min-height:90px}
+.composer-b{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(max-height:700px){.composer textarea.inp{min-height:64px}.bubs{padding:10px;gap:7px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#/"><b>BRETLER</b><small>פורום דיונים בתורה</small></a>
+    <form class="qsearch" id="qs" autocomplete="off">
+      <input id="qsIn" placeholder="חיפוש מילים בכל ההודעות..." aria-label="חיפוש">
+      <a href="#/search">חיפוש מתקדם</a>
+      <button aria-label="חפש">🔍</button>
+    </form>
+    <div class="tools">
+      <button class="tbtn" id="fsDown" title="הקטנת גופן">א-</button>
+      <button class="tbtn" id="fsUp" title="הגדלת גופן">א+</button>
+      <button class="tbtn" id="themeBtn" title="מצב לילה / יום">🌙</button>
+      <span class="me" id="meName" title="יציאה מהחשבון"></span>
+    </div>
+  </div>
+</header>
+<div class="adminbar" id="adminbar" hidden><div class="in">
+  <b>🛡 מצב ניהול</b>
+  <a href="#/admin">ניהול פורומים</a>
+  <a href="#/admin/agent">🤖 סוכן פיתוח</a>
+  <a href="#/admin/users">👥 משתמשים</a>
+  <a href="#/admin/code">🔑 קוד ניהול</a>
+  <span style="opacity:.8">אפשר לערוך ולמחוק כל הודעה, גם ישנה</span>
+  <button id="adminOut" style="margin-inline-start:auto">יציאה ממצב ניהול</button>
+</div></div>
+
+<main class="wrap" id="app"><div class="loading">טוען...</div></main>
+<div class="foot">BRETLER · הדיונים מתפרסמים בשם שברשימת המורשים · ההלכה למעשה - יש לשאול מורה הוראה · <a href="#/offline">💾 עותק לדיסק און קי</a> · <a href="#/admin">ניהול</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const API = '/api/forum';
+const $ = (s, el = document) => el.querySelector(s);
+const app = $('#app');
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('bretler.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('bretler.' + k, JSON.stringify(v)); } catch {} },
+};
+
+// ── זהות מקומית ──
+function rnd() { const a = new Uint8Array(24); crypto.getRandomValues(a); return [...a].map((b) => b.toString(16).padStart(2, '0')).join(''); }
+// כניסה: אסימון נשמר ב-localStorage ("לזכור אותי") או ב-sessionStorage (רק לחלון הזה)
+let session = localStorage.getItem('bretler.session') || sessionStorage.getItem('bretler.session') || '';
+let me = null;               // { email, name }
+let myUid = '';              // 10 התווים הראשונים של hash הכותב - לזיהוי ההודעות שלי
+let myName = '';
+async function shaHex(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+async function setMe(u) { me = u; myName = u ? u.name : ''; myUid = u ? (await shaHex('author:user:' + u.email)).slice(0, 10) : ''; updateMe(); }
+function saveSession(tok, remember) {
+  session = tok;
+  localStorage.removeItem('bretler.session'); sessionStorage.removeItem('bretler.session');
+  if (tok) (remember ? localStorage : sessionStorage).setItem('bretler.session', tok);
+}
+const myPosts = new Set(LS.get('mine', []));
+const authorKey = undefined;   // לא בשימוש מאז הכניסה עם קוד למייל (הכותב נקבע לפי המשתמש המחובר)
+const thanked = new Set(LS.get('thanked', []));
+const seen = LS.get('seen', {});           // thread_id -> last_post_id שנקרא
+let adminKey = sessionStorage.getItem('bretler.admin') || '';
+let FORUMS = [];
+function updateAdminBar() { $('#adminbar').hidden = !adminKey; }
+updateAdminBar();
+$('#adminOut').onclick = () => { adminKey = ''; sessionStorage.removeItem('bretler.admin'); updateAdminBar(); toast('יצאת ממצב ניהול'); route(); };
+
+function updateMe() { $('#meName').textContent = me ? '👤 ' + me.name + ' · יציאה' : ''; }
+$('#meName').onclick = async () => {
+  if (!me || !confirm('לצאת מהחשבון במכשיר הזה?')) return;
+  try { await api(null, { op: 'logout' }); } catch {}
+  saveSession('', false); await setMe(null); route();
+};
+updateMe();
+
+// ── תצוגה ──
+let fs = LS.get('fs', 16);
+const applyFs = () => document.documentElement.style.setProperty('--fs', fs + 'px');
+applyFs();
+$('#fsUp').onclick = () => { fs = Math.min(22, fs + 1); LS.set('fs', fs); applyFs(); };
+$('#fsDown').onclick = () => { fs = Math.max(13, fs - 1); LS.set('fs', fs); applyFs(); };
+let theme = LS.get('theme', 'light');
+const applyTheme = () => { document.documentElement.dataset.theme = theme; };
+applyTheme();
+$('#themeBtn').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; LS.set('theme', theme); applyTheme(); };
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); }
+
+// ── עזרים ──
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ERR = {
+  author_short: 'יש לבחור שם תצוגה (לפחות 2 תווים)', title_short: 'כותרת קצרה מדי', body_short: 'ההודעה ריקה',
+  rate: 'נשלחו הודעות רבות בזמן קצר - נא להמתין דקה', locked: 'הדיון נעול לתגובות', forbidden: 'אין הרשאה',
+  too_late: 'עבר הזמן שבו אפשר לערוך את ההודעה', not_found: 'לא נמצא', no_query: 'יש להזין מילת חיפוש, כותב או נושא',
+  login_required: 'יש להיכנס לחשבון', bad_email: 'כתובת מייל לא תקינה', mail_failed: 'שליחת המייל נכשלה - נסו שוב מאוחר יותר',
+  code_expired: 'הקוד פג תוקף - בקשו קוד חדש', code_tries: 'יותר מדי ניסיונות - בקשו קוד חדש', code_wrong: 'הקוד שגוי',
+  file_type: 'סוג הקובץ אינו נתמך (אפשר: תמונות, PDF, Word, Excel, PowerPoint, טקסט, ZIP, שמע ווידאו)', file_big: 'הקובץ גדול מדי - עד 5MB', file_empty: 'הקובץ ריק', storage_full: 'נגמר המקום לקבצים בשרת',
+  unauthorized: 'קוד ניהול שגוי', locked_out: 'יותר מדי ניסיונות שגויים - נסו שוב בעוד רבע שעה', code_short: 'הקוד החדש צריך להיות באורך 4 תווים לפחות', bad_state: 'אפשר לאשר רק הוראה שממתינה לאישור', name_short: 'שם הפורום קצר מדי', last_forum: 'אי אפשר למחוק את הפורום האחרון', no_forum: 'הפורום לא נמצא',
+};
+class LoginRequired extends Error {}
+async function api(params, body) {
+  let r;
+  const h = {};
+  if (session) h['X-Bretler-Session'] = session;
+  if (adminKey) h['X-Bretler-Admin'] = adminKey;
+  try {
+    r = body
+      ? await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify(body) })
+      : await fetch(API + '?' + new URLSearchParams(params), { headers: h });
+  } catch { throw new Error('אין חיבור לשרת'); }
+  let j; try { j = await r.json(); } catch { throw new Error('שגיאת שרת (' + r.status + ')'); }
+  if (!j.ok && j.error === 'login_required') { if (session) { saveSession('', false); setMe(null); } throw new LoginRequired(ERR.login_required); }
+  if (!j.ok && j.error === 'unauthorized' && adminKey && body && body.admin_key) { adminKey = ''; sessionStorage.removeItem('bretler.admin'); updateAdminBar(); }
+  if (!j.ok) throw new Error(ERR[j.error] || j.error || 'שגיאה');
+  return j;
+}
+function color(seed) { let h = 0; for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `hsl(${h % 360} 42% 42%)`; }
+// תאריך עברי באותיות (ח' טבת תשפ"ז)
+function gem(n) {
+  const L = [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ'], [10, 'י'], [9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']];
+  let s = ''; n %= 1000;
+  for (const [v, c] of L) { while (n >= v) { if (n === 15) { s += 'טו'; n = 0; break; } if (n === 16) { s += 'טז'; n = 0; break; } s += c; n -= v; } }
+  return s.length > 1 ? s.slice(0, -1) + '"' + s.slice(-1) : s + "'";
+}
+const _hp = new Intl.DateTimeFormat('he-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' });
+function hebParts(d) { const o = {}; for (const p of _hp.formatToParts(d)) o[p.type] = p.value; return { day: gem(+o.day), month: String(o.month || '').replace(/^ב/, ''), year: gem(+o.year) }; }
+const hebDate = { format: (d) => { const h = hebParts(d); return `${h.day} ${h.month} ${h.year}`; } };
+const hebShort = { format: (d) => { const h = hebParts(d); return `${h.day} ${h.month}`; } };
+const clock = new Intl.DateTimeFormat('he', { hour: '2-digit', minute: '2-digit' });
+const greg = new Intl.DateTimeFormat('he', { dateStyle: 'medium', timeStyle: 'short' });
+function when(ts) {
+  if (!ts) return '';
+  const d = new Date(ts * 1000), s = (Date.now() - d) / 1000;
+  if (s < 60) return 'כעת';
+  if (s < 3600) return `לפני ${Math.floor(s / 60)} דק'`;
+  if (s < 86400 && new Date().getDate() === d.getDate()) return 'היום ' + clock.format(d);
+  if (s < 7 * 86400) return hebShort.format(d) + ' ' + clock.format(d);
+  return hebDate.format(d);
+}
+const whenTitle = (ts) => ts ? hebDate.format(new Date(ts * 1000)) + ' · ' + greg.format(new Date(ts * 1000)) : '';
+const tm = (ts) => `<span title="${esc(whenTitle(ts))}">${esc(when(ts))}</span>`;
+function rank(n) {
+  if (n >= 500) return 'מרביץ תורה'; if (n >= 200) return 'צורבא מרבנן'; if (n >= 80) return 'תלמיד ותיק';
+  if (n >= 25) return 'תלמיד'; if (n >= 5) return 'לומד'; return 'חבר חדש';
+}
+const forumOf = (id) => FORUMS.find((f) => f.id === id);
+const tagHtml = (t, on) => `<a class="tag${on ? ' on' : ''}" href="#/tag/${encodeURIComponent(t)}">#${esc(t)}</a>`;
+
+// עיצוב טקסט: **מודגש**, [[מקור]], ## כותרת, > ציטוט. ללא קישורים.
+function fmt(src, terms) {
+  const lines = String(src || '').split('\n');
+  let out = '', quote = [];
+  const inline = (s) => {
+    s = esc(s)
+      .replace(FILE_RE, (m, tok, name) => fileHtml(tok, name))
+      .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+      .replace(/\[\[(.+?)\]\]/g, '<span class="src">$1</span>');
+    return hl(s, terms);
+  };
+  const flush = () => { if (quote.length) { out += '<blockquote>' + quote.map(inline).join('<br>') + '</blockquote>'; quote = []; } };
+  for (const ln of lines) {
+    if (/^>\s?/.test(ln)) { quote.push(ln.replace(/^>\s?/, '')); continue; }
+    flush();
+    if (/^##\s+/.test(ln)) out += '<div class="big">' + inline(ln.replace(/^##\s+/, '')) + '</div>';
+    else out += inline(ln) + '<br>';
+  }
+  flush();
+  return out.replace(/(<br>)+$/, '');
+}
+// קובץ מצורף בטקסט: {{קובץ:token|שם}} (השם כבר מוגן ע"י esc)
+const FILE_RE = /\{\{קובץ:([A-Za-z0-9_-]{8,40})\|([^}\n]*)\}\}/g;
+const IMG_EXT = /\.(png|jpe?g|gif|webp)$/i;
+function fileHtml(tok, name) {
+  const url = `${API}?op=file&f=${tok}`;
+  if (IMG_EXT.test(name)) return `<a class="att-img" href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${name}" loading="lazy"><span>${name}</span></a>`;
+  return `<a class="att" href="${url}" target="_blank" rel="noopener" download="${name}">📎 ${name}</a>`;
+}
+// העלאת קבצים והוספתם לטקסט במקום הסמן
+async function uploadInto(ta, files) {
+  for (const f of files) {
+    if (f.size > 5 * 1024 * 1024) { toast(`${f.name}: ${ERR.file_big}`); continue; }
+    const name = (f.name || 'image.png').replace(/[{}|\n]/g, '_');
+    toast('מעלה את ' + name + '...');
+    try {
+      let r;
+      try { r = await fetch(`${API}?op=upload&name=${encodeURIComponent(name)}`, { method: 'POST', body: f }); } catch { throw new Error('אין חיבור לשרת'); }
+      const j = await r.json().catch(() => ({ ok: false, error: 'שגיאת שרת (' + r.status + ')' }));
+      if (!j.ok) throw new Error(ERR[j.error] || j.error || 'שגיאה');
+      const s = ta.selectionStart, pre = s && ta.value[s - 1] !== '\n' ? '\n' : '';
+      ta.setRangeText(`${pre}{{קובץ:${j.file.token}|${j.file.name}}}\n`, s, ta.selectionEnd, 'end');
+      ta.dispatchEvent(new Event('input')); toast('הקובץ צורף');
+    } catch (e) { toast(name + ': ' + e.message); }
+  }
+}
+// כפתור "צירוף קובץ" + גרירה והדבקה של קבצים לתיבת טקסט
+function wireAttach(ta, btn) {
+  if (!ta) return;
+  if (btn) btn.onclick = (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const inp = document.createElement('input'); inp.type = 'file'; inp.multiple = true;
+    inp.onchange = () => uploadInto(ta, [...inp.files]); inp.click();
+  };
+  ta.addEventListener('dragover', (e) => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); ta.classList.add('dropping'); } });
+  ta.addEventListener('dragleave', () => ta.classList.remove('dropping'));
+  ta.addEventListener('drop', (e) => { ta.classList.remove('dropping'); if (e.dataTransfer?.files?.length) { e.preventDefault(); uploadInto(ta, [...e.dataTransfer.files]); } });
+  ta.addEventListener('paste', (e) => { const fs = [...(e.clipboardData?.files || [])]; if (fs.length) { e.preventDefault(); uploadInto(ta, fs); } });
+}
+// הדגשת מילות חיפוש בתוך HTML (רק בטקסט, לא בתגיות)
+function hl(html, terms) {
+  if (!terms || !terms.length) return html;
+  const re = new RegExp('(' + terms.map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g');
+  return html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, txt) => tag || txt.replace(re, '<mark>$1</mark>'));
+}
+function plain(s) { return String(s || '').replace(FILE_RE, '📎 $2').replace(/\*\*|\[\[|\]\]|^##\s+|^>\s?/gm, ''); }
+function snippetAround(body, terms, n = 260) {
+  const t = plain(body).replace(/\s+/g, ' ');
+  if (!terms || !terms.length) return t.slice(0, n) + (t.length > n ? '…' : '');
+  let pos = -1; for (const w of terms) { const i = t.indexOf(w); if (i >= 0 && (pos < 0 || i < pos)) pos = i; }
+  const start = Math.max(0, pos - 80);
+  return (start ? '…' : '') + t.slice(start, start + n) + (start + n < t.length ? '…' : '');
+}
+
+function pager(page, pages, go) {
+  if (pages <= 1) return '';
+  const set = new Set([1, pages, page, page - 1, page + 1, page - 2, page + 2].filter((p) => p >= 1 && p <= pages));
+  const arr = [...set].sort((a, b) => a - b);
+  let h = '<div class="pager">', prev = 0;
+  for (const p of arr) { if (p - prev > 1) h += '<span>…</span>'; h += `<button data-p="${p}" class="${p === page ? 'on' : ''}">${p}</button>`; prev = p; }
+  h += '</div>';
+  setTimeout(() => document.querySelectorAll('.pager button').forEach((b) => b.onclick = () => go(+b.dataset.p)));
+  return h;
+}
+
+// ── ניתוב ──
+function parse() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [path, qs] = h.split('?');
+  return { parts: path.split('/').filter(Boolean).map(decodeURIComponent), q: new URLSearchParams(qs || '') };
+}
+function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+window.addEventListener('hashchange', route);
+
+async function ensureForums() { if (!FORUMS.length) { const j = await api({ op: 'forums' }); FORUMS = j.forums; return j; } return null; }
+
+async function route() {
+  const { parts, q } = parse();
+  app.onclick = null; app.onchange = null;
+  if (q.get('admin') != null && !adminKey) await askAdmin();
+  try {
+    if (!parts.length) return await viewHome();
+    if (parts[0] === 'admin') {            // דף הניהול עובד גם בלי כניסה לחשבון - עם קוד הניהול בלבד
+      if (parts[1] === 'agent') return await viewAgent(parts[2]);
+      if (parts[1] === 'code') return await viewCode();
+      if (parts[1] === 'users') return await viewUsers();
+      return await viewAdmin();
+    }
+    await ensureForums();
+    if (parts[0] === 'f') return await viewForum(parts[1], q);
+    if (parts[0] === 't') return await viewThread(+parts[1], parts[2]);
+    if (parts[0] === 'new') return viewNew(parts[1]);
+    if (parts[0] === 'search') return await viewSearch(q);
+    if (parts[0] === 'offline') return await viewOffline();
+    if (parts[0] === 'tag') return await viewForum('', new URLSearchParams({ tag: parts[1] }));
+    return await viewHome();
+  } catch (e) {
+    if (e instanceof LoginRequired) return viewLogin();
+    app.innerHTML = `<div class="err">${esc(e.message)}</div><a class="btn ghost" href="#/">חזרה לראשי</a>`;
+  }
+}
+
+// ── כניסה עם קוד למייל ──
+function viewLogin() {
+  document.title = 'כניסה · BRETLER';
+  const last = localStorage.getItem('bretler.lastEmail') || '';
+  app.innerHTML = `
+    <div class="card login">
+      <div class="card-h"><h2>כניסה לפורום</h2></div>
+      <div class="editor">
+        <div id="lStep1">
+          <div class="fdesc" style="margin-bottom:12px">הכניסה לפורום מיועדת למשתמשים מורשים בלבד. הקלידו את כתובת המייל, ותקבלו אליה קוד כניסה.</div>
+          <div class="field"><label>כתובת מייל</label><input class="inp" id="lEmail" type="email" dir="ltr" autocomplete="email" value="${esc(last)}" placeholder="name@gmail.com"></div>
+          <label class="remember"><input type="checkbox" id="lRemember" checked> לזכור אותי במכשיר הזה (בלי קוד בכניסות הבאות)</label>
+          <button class="btn" id="lSend">שליחת קוד</button>
+        </div>
+        <div id="lStep2" hidden>
+          <div class="fdesc" style="margin-bottom:12px" id="lSentTo"></div>
+          <div class="field"><label>קוד בן 6 ספרות</label><input class="inp code" id="lCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="lVerify">כניסה</button><button class="btn ghost" id="lBack">שינוי כתובת / קוד חדש</button></div>
+        </div>
+      </div>
+    </div>`;
+  const email = () => $('#lEmail').value.trim();
+  $('#lSend').onclick = async (e) => {
+    const b = e.currentTarget; b.disabled = true;
+    try {
+      await api(null, { op: 'login_request', email: email() });
+      localStorage.setItem('bretler.lastEmail', email());
+      $('#lStep1').hidden = true; $('#lStep2').hidden = false;
+      $('#lSentTo').textContent = `אם הכתובת ${email()} מורשית, נשלח אליה קוד כניסה (תקף ל-10 דקות). כדאי לבדוק גם בתיקיית הספאם.`;
+      $('#lCode').focus();
+    } catch (err) { toast(err.message); }
+    b.disabled = false;
+  };
+  $('#lEmail').onkeydown = (e) => { if (e.key === 'Enter') $('#lSend').click(); };
+  $('#lBack').onclick = () => { $('#lStep2').hidden = true; $('#lStep1').hidden = false; };
+  $('#lVerify').onclick = async (e) => {
+    const b = e.currentTarget; b.disabled = true;
+    try {
+      const r = await api(null, { op: 'login_verify', email: email(), code: $('#lCode').value });
+      saveSession(r.token, $('#lRemember').checked);
+      await setMe(r.user); toast('ברוכים הבאים, ' + r.user.name); FORUMS = []; route();
+    } catch (err) { toast(err.message); b.disabled = false; }
+  };
+  $('#lCode').oninput = (e) => { if (e.target.value.replace(/\D/g, '').length === 6) $('#lVerify').click(); };
+}
+async function askAdmin() {
+  const k = prompt('קוד ניהול:');
+  if (!k) return;
+  try { await api(null, { op: 'admin_check', admin_key: k }); adminKey = k; sessionStorage.setItem('bretler.admin', k); updateAdminBar(); toast('מצב ניהול פעיל'); }
+  catch (e) { toast(e.message); }
+}
+
+// ── ראשי ──
+async function viewHome() {
+  app.innerHTML = '<div class="loading">טוען...</div>';
+  const [j, tg] = await Promise.all([api({ op: 'forums' }), api({ op: 'tags' })]);
+  FORUMS = j.forums;
+  document.title = 'BRETLER';
+  const rows = j.forums.map((f) => `
+    <div class="frow">
+      <div class="ficon">${f.icon}</div>
+      <div><a class="fname" href="#/f/${f.id}">${esc(f.name)}</a><div class="fdesc">${esc(f.desc)}</div></div>
+      <div class="num"><b>${f.threads}</b>דיונים</div>
+      <div class="num"><b>${f.posts}</b>הודעות</div>
+      <div class="flast">${f.last ? `<a href="#/t/${f.last.id}/last">${esc(f.last.title)}</a>${esc(f.last.author || '')} · ${tm(f.last.at)}` : '—'}</div>
+    </div>`).join('');
+  const recent = (j.recent || []).map((t) => `
+    <li><a href="#/t/${t.id}/last">${esc(t.title)}</a>${isUnread(t) ? ' <span class="badge new">חדש</span>' : ''}
+      <div class="meta">${esc(forumOf(t.forum)?.name || '')} · ${esc(t.last_author || '')} · ${tm(t.last_at)}</div></li>`).join('') || '<li class="meta">עדיין אין דיונים</li>';
+  const cloud = tagCloud(tg.tags, '');
+  app.innerHTML = `
+    <div class="grid">
+      <div class="card">
+        <div class="card-h"><h2>פורומים</h2><div style="display:flex;gap:6px">${adminKey ? '<a class="btn ghost" href="#/admin">⚙ ניהול פורומים</a>' : ''}<a class="btn gold" href="#/new">✎ דיון חדש</a></div></div>
+        ${rows}
+      </div>
+      <aside class="side">
+        <div class="card"><div class="stats">
+          <div><b>${j.stats?.threads || 0}</b><span>דיונים</span></div>
+          <div><b>${j.stats?.posts || 0}</b><span>הודעות</span></div>
+          <div><b>${j.stats?.writers || 0}</b><span>כותבים</span></div>
+        </div></div>
+        <div class="card"><div class="card-h"><h3>פעילות אחרונה</h3></div><ul class="slist">${recent}</ul></div>
+        <div class="card"><div class="card-h"><h3>נושאים</h3></div>${cloud}</div>
+      </aside>
+    </div>`;
+}
+function tagCloud(tags, current) {
+  if (!tags || !tags.length) return '<div class="tagcloud"><span class="fdesc">עדיין לא סווגו דיונים לפי נושאים</span></div>';
+  return '<div class="tagcloud">' + tags.map((t) => `<a class="tag${t.tag === current ? ' on' : ''}" href="#/tag/${encodeURIComponent(t.tag)}">#${esc(t.tag)} <i>${t.n}</i></a>`).join('') + '</div>';
+}
+const isUnread = (t) => !!t.last_post_id && (seen[t.id] === undefined || t.last_post_id > seen[t.id]);
+
+// ── רשימת דיונים ──
+async function viewForum(fid, q) {
+  const sort = q.get('sort') || 'active';
+  const page = +(q.get('page') || 1);
+  const tag = q.get('tag') || '';
+  const filter = q.get('q') || '';
+  const f = fid ? forumOf(fid) : null;
+  if (fid && !f) throw new Error('הפורום לא נמצא');
+  app.innerHTML = '<div class="loading">טוען...</div>';
+  const [j, tg] = await Promise.all([
+    api({ op: 'threads', forum: fid || '', sort, page, tag, q: filter }),
+    api({ op: 'tags', forum: fid || '' }),
+  ]);
+  const base = fid ? `#/f/${fid}` : `#/tag/${encodeURIComponent(tag)}`;
+  const link = (o) => { const p = new URLSearchParams({ sort, page: 1, ...(tag && fid ? { tag } : {}), ...(filter ? { q: filter } : {}), ...o }); return base + '?' + p; };
+  document.title = (f ? f.name : '#' + tag) + ' · BRETLER';
+  const rows = j.threads.map((t) => {
+    const unread = isUnread(t);
+    const state = t.pinned ? '📌' : t.locked ? '🔒' : unread ? '<span style="color:#dc2626">●</span>' : '○';
+    return `
+    <div class="trow${t.pinned ? ' pinned' : ''}">
+      <div class="tstate" title="${t.pinned ? 'נעוץ' : t.locked ? 'נעול' : unread ? 'יש הודעות חדשות' : ''}">${adminKey ? `<input type="checkbox" class="tsel" data-sel="${t.id}" title="בחירה לפעולה על כמה דיונים"><br>` : ''}${state}</div>
+      <div style="min-width:0">
+        <a class="ttitle" href="#/t/${t.id}">${esc(t.title)}</a>
+        ${unread && seen[t.id] ? ' <a class="badge new" href="#/t/' + t.id + '/new">חדש</a>' : ''}
+        ${t.replies >= 20 ? ' <span class="badge hot">פעיל</span>' : ''}
+        ${t.locked ? ' <span class="badge lock">נעול</span>' : ''}
+        <div class="tsub"><span>${esc(t.author)}</span><span>${tm(t.created_at)}</span>${!fid ? `<a href="#/f/${t.forum}">${esc(forumOf(t.forum)?.name || '')}</a>` : ''}${(t.tags || []).map((x) => tagHtml(x, x === tag)).join('')}</div>
+        ${t.snippet ? `<div class="tsnip">${esc(plain(t.snippet))}</div>` : ''}
+        ${adminKey ? `<div class="tadm" data-tid="${t.id}">
+          <button data-ta="rename">✎ שינוי כותרת</button>
+          <button data-ta="${t.pinned ? 'unpin' : 'pin'}">${t.pinned ? 'ביטול נעיצה' : '📌 נעיצה'}</button>
+          <button data-ta="${t.locked ? 'unlock' : 'lock'}">${t.locked ? '🔓 פתיחה' : '🔒 נעילה'}</button>
+          <button data-ta="tags">🏷 נושאים</button>
+          <button data-ta="move">↪ העברה</button>
+          <button data-ta="delete" class="bad">🗑 מחיקה</button>
+        </div>` : ''}
+      </div>
+      <div class="num"><b>${t.replies}</b>תגובות</div>
+      <div class="num"><b>${t.views}</b>צפיות</div>
+      <div class="tlast"><b>${esc(t.last_author || '')}</b><br><a href="#/t/${t.id}/last">${tm(t.last_at)} ←</a></div>
+    </div>`;
+  }).join('') || `<div class="empty">${filter || tag ? 'לא נמצאו דיונים מתאימים' : 'אין עדיין דיונים בפורום זה - פתחו את הראשון!'}</div>`;
+  const sorts = [['active', 'פעילות אחרונה'], ['new', 'חדשים'], ['replies', 'הכי מגיבים'], ['views', 'הכי נצפים'], ['unanswered', 'ללא מענה']];
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">ראשי</a> ‹ <span>${f ? esc(f.name) : 'נושא: #' + esc(tag)}</span></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-h">
+          <div><h2>${f ? f.icon + ' ' + esc(f.name) : '#' + esc(tag)}</h2>${f ? `<div class="fdesc">${esc(f.desc)}</div>` : `<div class="fdesc">דיונים מכל הפורומים שסווגו בנושא זה</div>`}</div>
+          <a class="btn gold" href="#/new${fid ? '/' + fid : ''}${tag ? '?tag=' + encodeURIComponent(tag) : ''}">✎ דיון חדש</a>
+        </div>
+        <div class="bar">
+          <div class="seg">${sorts.map(([k, l]) => `<button data-s="${k}" class="${k === sort ? 'on' : ''}">${l}</button>`).join('')}</div>
+          <form id="ff" style="display:flex;gap:6px;margin-inline-start:auto">
+            <input class="finput" name="q" value="${esc(filter)}" placeholder="סינון בפורום...">
+            ${filter ? `<a class="btn ghost sm" href="${link({ q: '' })}">✕</a>` : ''}
+          </form>
+          ${tag && fid ? `<span class="tag on">#${esc(tag)} <a href="${link({ tag: '' })}" style="color:#fff">✕</a></span>` : ''}
+        </div>
+        ${adminKey && j.threads.length ? `<div class="bulk" id="bulk">
+          <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" class="tsel" id="selAll"> בחירת הכול</label>
+          <span id="selN" class="fdesc">סמנו דיונים כדי לפעול על כמה יחד</span>
+          <span style="display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto">
+            <select class="finput" id="bulkF">${FORUMS.map((x) => `<option value="${x.id}"${x.id === fid ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+            <button class="btn ghost sm" data-bulk="move">↪ העברה</button>
+            <button class="btn ghost sm" data-bulk="pin">📌 נעיצה</button>
+            <button class="btn ghost sm" data-bulk="unpin">ביטול נעיצה</button>
+            <button class="btn ghost sm" data-bulk="lock">🔒 נעילה</button>
+            <button class="btn ghost sm" data-bulk="unlock">🔓 פתיחה</button>
+            <button class="btn ghost sm" data-bulk="delete" style="color:var(--bad)">🗑 מחיקה</button>
+          </span></div>` : ''}
+        ${rows}
+        ${pager(j.page, j.pages, (p) => go(link({ page: p })))}
+      </div>
+      <aside class="side">
+        <div class="card"><div class="card-h"><h3>סינון לפי נושא</h3></div>${fid ? tagCloudLocal(tg.tags, fid, tag, link) : tagCloud(tg.tags, tag)}</div>
+        <div class="card"><div class="card-h"><h3>מקרא</h3></div><ul class="slist">
+          <li>📌 דיון נעוץ</li><li>🔒 דיון נעול</li><li><span style="color:#dc2626">●</span> יש הודעות שלא קראתם</li><li><span class="badge hot">פעיל</span> 20 תגובות ומעלה</li>
+        </ul></div>
+      </aside>
+    </div>`;
+  app.querySelectorAll('.seg button').forEach((b) => b.onclick = () => go(link({ sort: b.dataset.s })));
+  if (adminKey) wireThreadAdmin(j.threads, fid, () => viewForum(fid, q));
+  $('#ff').onsubmit = (e) => { e.preventDefault(); go(link({ q: e.target.q.value.trim() })); };
+}
+// כלי ניהול ברשימת הדיונים: פעולה על דיון בודד, או על כמה דיונים מסומנים יחד
+function wireThreadAdmin(list, fid, reload) {
+  const byId = new Map(list.map((t) => [t.id, t]));
+  const mod = (thread_id, action, extra = {}) => api(null, { op: 'mod', thread_id, action, admin_key: adminKey, ...extra });
+  const selected = () => [...app.querySelectorAll('.tsel[data-sel]:checked')].map((x) => +x.dataset.sel);
+  const upd = () => { const n = selected().length; const el = $('#selN'); if (el) el.textContent = n ? `נבחרו ${n} דיונים` : 'סמנו דיונים כדי לפעול על כמה יחד'; };
+  app.onchange = (e) => {
+    if (e.target.id === 'selAll') app.querySelectorAll('.tsel[data-sel]').forEach((x) => { x.checked = e.target.checked; });
+    if (e.target.classList.contains('tsel')) upd();
+  };
+  app.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.bulk) {
+      const ids = selected(), action = b.dataset.bulk;
+      if (!ids.length) return toast('לא נבחרו דיונים');
+      const dest = $('#bulkF').value;
+      if (action === 'move' && dest === fid) return toast('בחרו פורום אחר להעברה');
+      if (action === 'delete' && !confirm(`למחוק ${ids.length} דיונים?`)) return;
+      b.disabled = true;
+      try { for (const id of ids) await mod(id, action, action === 'move' ? { forum: dest } : {}); toast(`בוצע ב-${ids.length} דיונים`); reload(); }
+      catch (err) { toast(err.message); b.disabled = false; }
+      return;
+    }
+    const ta = b.dataset.ta; if (!ta) return;
+    const tid = +b.closest('.tadm').dataset.tid, t = byId.get(tid), box = b.closest('.tadm');
+    try {
+      if (ta === 'rename') {
+        box.querySelector('.trename')?.remove();
+        const f = document.createElement('div'); f.className = 'trename';
+        f.innerHTML = `<input class="inp" maxlength="140" value="${esc(t.title)}"><button class="btn sm" data-ok="1">שמירה</button><button class="btn ghost sm" data-no="1">ביטול</button>`;
+        box.appendChild(f);
+        const inp = f.querySelector('input'); inp.focus(); inp.select();
+        const save = async () => { try { await mod(tid, 'rename', { title: inp.value }); toast('הכותרת עודכנה'); reload(); } catch (err) { toast(err.message); } };
+        f.querySelector('[data-ok]').onclick = (ev) => { ev.stopPropagation(); save(); };
+        f.querySelector('[data-no]').onclick = (ev) => { ev.stopPropagation(); f.remove(); };
+        inp.onkeydown = (ev) => { if (ev.key === 'Enter') save(); if (ev.key === 'Escape') f.remove(); };
+        return;
+      }
+      if (ta === 'move') {
+        box.querySelector('.trename')?.remove();
+        const f = document.createElement('div'); f.className = 'trename';
+        f.innerHTML = `<select class="finput">${FORUMS.filter((x) => x.id !== t.forum).map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="btn sm" data-ok="1">העברה</button><button class="btn ghost sm" data-no="1">ביטול</button>`;
+        box.appendChild(f);
+        f.querySelector('[data-ok]').onclick = async (ev) => { ev.stopPropagation(); try { await mod(tid, 'move', { forum: f.querySelector('select').value }); toast('הדיון הועבר'); reload(); } catch (err) { toast(err.message); } };
+        f.querySelector('[data-no]').onclick = (ev) => { ev.stopPropagation(); f.remove(); };
+        return;
+      }
+      if (ta === 'tags') { const v = prompt('נושאים (מופרדים בפסיק):', (t.tags || []).join(', ')); if (v == null) return; await mod(tid, 'tags', { tags: v }); }
+      else if (ta === 'delete') { if (!confirm(`למחוק את הדיון "${t.title}"?`)) return; await mod(tid, 'delete'); }
+      else await mod(tid, ta);
+      toast('בוצע'); reload();
+    } catch (err) { toast(err.message); }
+  };
+}
+function tagCloudLocal(tags, fid, current, link) {
+  if (!tags || !tags.length) return '<div class="tagcloud"><span class="fdesc">אין עדיין נושאים בפורום זה</span></div>';
+  return '<div class="tagcloud">' + tags.map((t) => `<a class="tag${t.tag === current ? ' on' : ''}" href="${link({ tag: t.tag === current ? '' : t.tag })}">#${esc(t.tag)} <i>${t.n}</i></a>`).join('') + '</div>';
+}
+
+// ── דיון ──
+let quoteId = null;
+async function viewThread(id, anchor, noView) {
+  const j = await api({ op: 'thread', id, view: noView ? 0 : 1 });
+  const t = j.thread, posts = j.posts;
+  const f = forumOf(t.forum);
+  const prevSeen = seen[id];
+  seen[id] = t.last_post_id || (posts.at(-1) || {}).id; LS.set('seen', seen);
+  document.title = t.title + ' · BRETLER';
+  const byId = new Map(posts.map((p) => [p.id, p]));
+  const firstId = posts[0]?.id;
+  const postHtml = (p, i) => {
+    const mine = !!myUid && p.uid === myUid;
+    const canEdit = !p.deleted && (adminKey || (mine && Date.now() / 1000 - p.created_at < 86400));
+    let quote = '';
+    if (p.quote_id && byId.has(p.quote_id)) {
+      const qp = byId.get(p.quote_id);
+      quote = `<blockquote><a class="qwho" href="#/t/${id}/p${qp.id}">${esc(qp.author)} כתב/ה (#${posts.indexOf(qp) + 1}):</a>${esc(snippetAround(qp.body, null, 300))}</blockquote>`;
+    }
+    return `
+    <article class="post" id="p${p.id}">
+      <div class="pauth">
+        <div class="ava" style="background:${color(p.uid)}">${esc((p.author || '?').trim()[0])}</div>
+        <div class="meta"><div class="pname">${esc(p.author)}</div>
+        <div class="prank">${rank(p.author_posts)}</div>
+        <div class="pcount">${p.author_posts} הודעות</div>
+        ${i > 0 && p.uid === posts[0].uid ? '<span class="op">פותח הדיון</span>' : ''}</div>
+      </div>
+      <div class="pmain">
+        <div class="phead"><span>${tm(p.created_at)}</span><a href="#/t/${id}/p${p.id}" data-copy="${p.id}" title="העתקת קישור להודעה">#${i + 1}</a></div>
+        ${p.deleted ? '<div class="pbody deleted">ההודעה נמחקה</div>' : `<div class="pbody">${quote}${fmt(p.body)}</div>`}
+        ${p.edited_at ? `<div class="pedited">נערך ${tm(p.edited_at)}</div>` : ''}
+        ${p.deleted ? '' : `<div class="pact">
+          ${t.locked && !adminKey ? '' : `<button data-q="${p.id}">❝ ציטוט</button>`}
+          <button class="thx${thanked.has(p.id) ? ' on' : ''}" data-t="${p.id}">👍 יישר כח${p.thanks ? ' · ' + p.thanks : ''}</button>
+          ${canEdit ? `<button data-e="${p.id}">✎ עריכה</button><button data-d="${p.id}">🗑 מחיקה</button>` : ''}
+        </div>`}
+      </div>
+    </article>`;
+  };
+  const mod = adminKey ? `<div class="modbar">
+      <button class="btn ghost sm" data-m="${t.pinned ? 'unpin' : 'pin'}">${t.pinned ? 'ביטול נעיצה' : '📌 נעיצה'}</button>
+      <button class="btn ghost sm" data-m="${t.locked ? 'unlock' : 'lock'}">${t.locked ? 'פתיחה' : '🔒 נעילה'}</button>
+      <select class="finput" id="mvSel">${FORUMS.map((x) => `<option value="${x.id}"${x.id === t.forum ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+      <button class="btn ghost sm" data-m="move">העברה</button>
+      <button class="btn ghost sm" data-m="rename">✎ שינוי כותרת</button>
+      <button class="btn ghost sm" data-m="tags">סיווג נושאים</button>
+      <button class="btn ghost sm" data-m="delete" style="color:var(--bad)">מחיקת הדיון</button>
+    </div>` : '';
+  const draftKey = 'draft.' + id;
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">ראשי</a> ‹ <a href="#/f/${t.forum}">${esc(f?.name || '')}</a> ‹ <span>${esc(t.title)}</span></div>
+    <div class="card">
+      <div class="thead">
+        <h1>${t.pinned ? '📌 ' : ''}${t.locked ? '🔒 ' : ''}${esc(t.title)}</h1>
+        <div class="tsub"><span>${esc(t.author)}</span><span>${tm(t.created_at)}</span><span>${t.replies} תגובות</span><span>${t.views} צפיות</span>${(t.tags || []).map((x) => tagHtml(x)).join('')}</div>
+      </div>
+      ${mod}
+      ${posts.map(postHtml).join('')}
+    </div>
+    <div class="card" style="margin-top:16px" id="replyCard">
+      ${t.locked && !adminKey ? '<div class="empty">🔒 הדיון נעול לתגובות</div>' : `
+      <div class="card-h"><h3>תגובה</h3></div>
+      <div class="editor">
+        <div id="qbox"></div>
+        ${nameField()}
+        ${editorBox('rb', LS.get(draftKey, ''))}
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="send">שליחת תגובה</button></div>
+      </div>`}
+    </div>`;
+  wireEditor('rb', draftKey);
+  // ניווט לעוגן
+  let target = null;
+  if (anchor === 'last') target = posts.at(-1);
+  else if (anchor === 'new') target = posts.find((p) => p.id > (prevSeen || 0)) || posts.at(-1);
+  else if (anchor && anchor[0] === 'p') target = byId.get(+anchor.slice(1));
+  if (target && target.id !== firstId) { const el = $('#p' + target.id); el.scrollIntoView({ block: 'start' }); el.classList.add('flash'); }
+  else window.scrollTo(0, 0);
+
+  const setQuote = (pid) => {
+    quoteId = pid;
+    const p = byId.get(pid);
+    $('#qbox').innerHTML = pid ? `<div class="qbox"><span>מצטט את ${esc(p.author)}: ${esc(snippetAround(p.body, null, 120))}</span><button title="ביטול">✕</button></div>` : '';
+    if (pid) $('#qbox button').onclick = () => setQuote(null);
+  };
+  quoteId = null;
+  app.onclick = async (e) => {
+    const b = e.target.closest('button,[data-copy]'); if (!b) return;
+    if (b.dataset.copy) { e.preventDefault(); const u = location.href.split('#')[0] + `#/t/${id}/p${b.dataset.copy}`; navigator.clipboard?.writeText(u); toast('הקישור להודעה הועתק'); history.replaceState(null, '', `#/t/${id}/p${b.dataset.copy}`); return; }
+    if (b.dataset.q) { setQuote(+b.dataset.q); $('#replyCard').scrollIntoView({ behavior: 'smooth' }); $('#rb').focus({ preventScroll: true }); }
+    if (b.dataset.t) {
+      try { const r = await api(null, { op: 'thanks', post_id: +b.dataset.t, voter: authorKey }); thanked.add(+b.dataset.t); LS.set('thanked', [...thanked]); b.classList.add('on'); b.textContent = '👍 יישר כח · ' + r.thanks; if (r.already) toast('כבר הודיתם על הודעה זו'); }
+      catch (err) { toast(err.message); }
+    }
+    if (b.dataset.e) editPost(byId.get(+b.dataset.e), b.dataset.e == firstId ? t : null, id);
+    if (b.dataset.d) {
+      const first = +b.dataset.d === firstId;
+      if (!confirm(first ? 'מחיקת ההודעה הראשונה תמחק את כל הדיון. להמשיך?' : 'למחוק את ההודעה?')) return;
+      try { const r = await api(null, { op: 'delete', post_id: +b.dataset.d, author_key: authorKey, admin_key: adminKey || undefined }); toast('נמחק'); if (r.thread_deleted) go('#/f/' + t.forum); else viewThread(id, null, true); }
+      catch (err) { toast(err.message); }
+    }
+    if (b.dataset.m) {
+      const action = b.dataset.m;
+      const body = { op: 'mod', thread_id: id, action, admin_key: adminKey };
+      if (action === 'delete' && !confirm('למחוק את כל הדיון?')) return;
+      if (action === 'move') body.forum = $('#mvSel').value;
+      if (action === 'tags') { const v = prompt('נושאים (מופרדים בפסיק):', (t.tags || []).join(', ')); if (v == null) return; body.tags = v; }
+      if (action === 'rename') { const v = prompt('כותרת הדיון:', t.title); if (v == null) return; body.title = v; }
+      try { await api(null, body); toast('בוצע'); if (action === 'delete') go('#/f/' + t.forum); else viewThread(id, null, true); }
+      catch (err) { toast(err.message); }
+    }
+    if (b.id === 'send') {
+      const name = readName(); if (!name) return;
+      const text = $('#rb').value.trim(); if (!text) return toast('ההודעה ריקה');
+      b.disabled = true;
+      try {
+        const r = await api(null, { op: 'reply', thread_id: id, body: text, quote_id: quoteId, author: name, author_key: authorKey, admin_key: adminKey || undefined });
+        myPosts.add(r.post_id); LS.set('mine', [...myPosts]); LS.set(draftKey, '');
+        await viewThread(id, 'p' + r.post_id, true);
+        history.replaceState(null, '', `#/t/${id}/p${r.post_id}`);
+      } catch (err) { toast(err.message); b.disabled = false; }
+    }
+  };
+}
+async function editPost(p, thread, tid) {
+  const el = $('#p' + p.id + ' .pbody');
+  el.innerHTML = `${thread ? `<div class="field"><label>כותרת</label><input class="inp" id="etitle" value="${esc(thread.title)}" maxlength="140"></div>
+    <div class="field"><label>נושאים</label>${tagPicker('etags')}</div>` : ''}
+    ${editorBox('eb', p.body)}
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" id="esave">שמירה</button><button class="btn ghost sm" id="ecancel">ביטול</button></div>`;
+  wireEditor('eb');
+  let tagsState = null;
+  if (thread) tagsState = await wireTagPicker('etags', thread.tags || [], thread.forum);
+  $('#ecancel').onclick = (e) => { e.stopPropagation(); viewThread(tid, 'p' + p.id, true); };
+  $('#esave').onclick = async (e) => {
+    e.stopPropagation();
+    try {
+      await api(null, { op: 'edit', post_id: p.id, body: $('#eb').value, title: thread ? $('#etitle').value : undefined, tags: tagsState ? tagsState.get() : undefined, author_key: authorKey, admin_key: adminKey || undefined });
+      toast('נשמר'); viewThread(tid, 'p' + p.id, true);
+    } catch (err) { toast(err.message); }
+  };
+}
+
+// ── עורך ──
+function nameField() { return ''; }
+// הכותב הוא המשתמש המחובר (השם מרשימת המורשים)
+function readName() {
+  if (!me) { toast('כדי לכתוב יש להיכנס לחשבון'); viewLogin(); return null; }
+  return me.name;
+}
+function editorBox(id, val) {
+  return `<div class="etool" data-for="${id}">
+      <button type="button" data-w="**|**" title="מודגש"><b>B</b></button>
+      <button type="button" data-w="[[|]]" title="מראה מקום">📍 מקור</button>
+      <button type="button" data-w="> |" title="ציטוט">❝ ציטוט</button>
+      <button type="button" data-w="## |" title="כותרת משנה">כותרת</button>
+      <button type="button" data-att="1" title="צירוף קובץ או תמונה (אפשר גם לגרור או להדביק)">📎 צירוף קובץ</button>
+      <button type="button" data-prev="1">👁 תצוגה מקדימה</button>
+    </div>
+    <textarea class="inp" id="${id}" maxlength="20000">${esc(val || '')}</textarea>
+    <div class="ehint">**מודגש** · [[גמרא ברכות ב.]] מראה מקום · שורה שמתחילה ב-&gt; = ציטוט · ## כותרת · 📎 קבצים: כפתור, גרירה או הדבקה (עד 5MB) · Ctrl+Enter לשליחה</div>
+    <div class="preview" id="${id}-pv" hidden></div>`;
+}
+function wireEditor(id, draftKey) {
+  const ta = $('#' + id); if (!ta) return;
+  const bar = document.querySelector(`.etool[data-for="${id}"]`);
+  const pv = $('#' + id + '-pv');
+  bar.onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    e.stopPropagation();
+    if (b.dataset.att) return;
+    if (b.dataset.prev) { pv.hidden = !pv.hidden; pv.innerHTML = fmt(ta.value) || '<span class="fdesc">אין תוכן</span>'; return; }
+    const [a, z] = b.dataset.w.split('|');
+    const s = ta.selectionStart, en = ta.selectionEnd, sel = ta.value.slice(s, en);
+    let ins;
+    if (a === '> ' || a === '## ') ins = (s && ta.value[s - 1] !== '\n' ? '\n' : '') + (sel || '').split('\n').map((l) => a + l).join('\n');
+    else ins = a + sel + z;
+    ta.setRangeText(ins, s, en, 'end'); ta.focus(); ta.dispatchEvent(new Event('input'));
+  };
+  wireAttach(ta, bar.querySelector('[data-att]'));
+  ta.addEventListener('input', () => { if (draftKey) LS.set(draftKey, ta.value); if (!pv.hidden) pv.innerHTML = fmt(ta.value); });
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { const s = $('#send') || $('#esave') || $('#create'); s && s.click(); } });
+}
+
+// בוחר נושאים
+function tagPicker(id) {
+  return `<div class="tagpick" id="${id}"><input placeholder="הקלידו נושא ו-Enter (עד 5)" maxlength="24"></div><div class="sugg" id="${id}-s"></div>`;
+}
+async function wireTagPicker(id, initial, forum) {
+  const box = $('#' + id), inp = box.querySelector('input'), sg = $('#' + id + '-s');
+  let tags = [...initial];
+  let pool = [];
+  try { const j = await api({ op: 'tags', forum: forum || '' }); pool = [...new Set([...j.tags.map((t) => t.tag), ...j.suggested])]; } catch {}
+  const draw = () => {
+    box.querySelectorAll('.tag').forEach((x) => x.remove());
+    tags.forEach((t, i) => { const s = document.createElement('span'); s.className = 'tag on'; s.innerHTML = `#${esc(t)}<button type="button" data-i="${i}">✕</button>`; box.insertBefore(s, inp); });
+    const v = inp.value.trim();
+    sg.innerHTML = pool.filter((t) => !tags.includes(t) && (!v || t.includes(v))).slice(0, 18).map((t) => `<button type="button" class="tag">${esc(t)}</button>`).join('');
+  };
+  const add = (t) => { t = t.replace(/^#/, '').trim().slice(0, 24); if (t.length >= 2 && !tags.includes(t) && tags.length < 5) tags.push(t); inp.value = ''; draw(); };
+  box.onclick = (e) => { const b = e.target.closest('button'); if (b) { tags.splice(+b.dataset.i, 1); draw(); } else inp.focus(); };
+  sg.onclick = (e) => { const b = e.target.closest('button'); if (b) add(b.textContent); };
+  inp.onkeydown = (e) => {
+    if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(inp.value); }
+    else if (e.key === 'Backspace' && !inp.value && tags.length) { tags.pop(); draw(); }
+  };
+  inp.oninput = draw;
+  draw();
+  return { get: () => { if (inp.value.trim()) add(inp.value); return tags; } };
+}
+
+// ── דיון חדש ──
+async function viewNew(fid) {
+  const { q } = parse();
+  const f = forumOf(fid) || null;
+  document.title = 'דיון חדש · BRETLER';
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">ראשי</a> ‹ ${f ? `<a href="#/f/${f.id}">${esc(f.name)}</a> ‹ ` : ''}<span>דיון חדש</span></div>
+    <div class="card">
+      <div class="card-h"><h2>פתיחת דיון חדש</h2></div>
+      <div class="editor">
+        <div class="row2">
+          <div class="field"><label>פורום</label><select class="inp" id="nf">${FORUMS.map((x) => `<option value="${x.id}"${x.id === (f?.id || '') ? ' selected' : ''}>${x.icon} ${esc(x.name)}</option>`).join('')}</select></div>
+          <div class="field"><label>כותב</label><div class="inp" style="background:var(--paper2)">${esc(myName || '-')}</div></div>
+        </div>
+        <div class="field"><label>כותרת</label><input class="inp" id="nt" maxlength="140" placeholder="על מה הדיון?"></div>
+        <div class="field"><label>סיווג לפי נושאים <span style="font-weight:400">(לא חובה - עוזר למצוא את הדיון)</span></label>${tagPicker('ntags')}</div>
+        <div class="field"><label>תוכן</label>${editorBox('nb', LS.get('draft.new', ''))}</div>
+        <button class="btn" id="create">פרסום הדיון</button>
+      </div>
+    </div>`;
+  wireEditor('nb', 'draft.new');
+  const tp = await wireTagPicker('ntags', q.get('tag') ? [q.get('tag')] : [], f?.id);
+  $('#create').onclick = async (e) => {
+    const name = readName(); if (!name) return;
+    const b = e.currentTarget; b.disabled = true;
+    try {
+      const r = await api(null, { op: 'new_thread', forum: $('#nf').value, title: $('#nt').value, body: $('#nb').value, tags: tp.get(), author: name, author_key: authorKey });
+      myPosts.add(r.post_id); LS.set('mine', [...myPosts]); LS.set('draft.new', '');
+      go('#/t/' + r.thread_id);
+    } catch (err) { toast(err.message); b.disabled = false; }
+  };
+  window.scrollTo(0, 0);
+}
+
+// ── ניהול פורומים ──
+async function viewAdmin() {
+  if (!(await needAdmin())) return;
+  const j = await api({ op: 'forums' });
+  FORUMS = j.forums;
+  document.title = 'ניהול · BRETLER';
+  const row = (f, i) => `
+    <div class="arow" data-id="${f.id}">
+      <div class="ord"><button data-up="${i}" ${i === 0 ? 'disabled' : ''} title="למעלה">▲</button><button data-down="${i}" ${i === FORUMS.length - 1 ? 'disabled' : ''} title="למטה">▼</button></div>
+      <input class="inp" name="icon" value="${esc(f.icon)}" maxlength="8" style="text-align:center;font-size:1.2rem" title="סמל">
+      <input class="inp" name="name" value="${esc(f.name)}" maxlength="60" placeholder="שם הפורום">
+      <input class="inp d" name="desc" value="${esc(f.desc || '')}" maxlength="200" placeholder="תיאור קצר">
+      <div class="acts"><button class="btn sm" data-save="${f.id}">שמירה</button><button class="btn ghost sm" data-del="${f.id}" style="color:var(--bad)">מחיקה</button></div>
+      <div class="cnt">${f.threads} דיונים · ${f.posts} הודעות · <a href="#/f/${f.id}">📋 ניהול הדיונים בפורום</a></div>
+    </div>`;
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">ראשי</a> ‹ <span>ניהול פורומים</span></div>
+    ${adminTabs('forums')}
+    <div class="card">
+      <div class="card-h"><h2>⚙ ניהול פורומים</h2></div>
+      ${FORUMS.map(row).join('')}
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-h"><h3>➕ הוספת פורום</h3></div>
+      <div class="arow" id="newF">
+        <span></span>
+        <input class="inp" name="icon" value="💬" maxlength="8" style="text-align:center;font-size:1.2rem">
+        <input class="inp" name="name" maxlength="60" placeholder="שם הפורום">
+        <input class="inp d" name="desc" maxlength="200" placeholder="תיאור קצר">
+        <div class="acts"><button class="btn gold sm" id="addF">הוספה</button></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="card-h"><h3>עריכה ומחיקה של הודעות</h3></div>
+      <div class="editor fdesc"><b>ניהול הדיונים:</b> לוחצים על "📋 ניהול הדיונים בפורום" ליד כל פורום (או נכנסים לפורום). במצב ניהול, מתחת לכל דיון ברשימה יש כפתורים: שינוי כותרת, נעיצה, נעילה, נושאים, העברה לפורום אחר ומחיקה. אפשר גם לסמן כמה דיונים ולפעול על כולם יחד.<br><br>במצב ניהול מופיעים בכל הודעה כפתורי "עריכה" ו"מחיקה", גם בהודעות ישנות ושל כותבים אחרים. בעריכת ההודעה הראשונה בדיון אפשר לשנות גם את הכותרת ואת הנושאים. בראש כל דיון יש כלים לנעיצה, נעילה, העברה לפורום אחר, סיווג נושאים ומחיקת הדיון כולו.</div>
+    </div>`;
+  const val = (el, n) => el.querySelector(`[name=${n}]`).value;
+  const reload = () => { FORUMS = []; viewAdmin(); };
+  const move = async (i, d) => {
+    const ids = FORUMS.map((f) => f.id); const [x] = ids.splice(i, 1); ids.splice(i + d, 0, x);
+    try { await api(null, { op: 'forum_order', ids, admin_key: adminKey }); reload(); } catch (e) { toast(e.message); }
+  };
+  app.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.up) return move(+b.dataset.up, -1);
+    if (b.dataset.down) return move(+b.dataset.down, 1);
+    if (b.dataset.save) {
+      const r = b.closest('.arow');
+      try { await api(null, { op: 'forum_save', id: b.dataset.save, icon: val(r, 'icon'), name: val(r, 'name'), desc: val(r, 'desc'), admin_key: adminKey }); toast('נשמר'); reload(); }
+      catch (err) { toast(err.message); }
+    }
+    if (b.id === 'addF') {
+      const r = $('#newF');
+      try { await api(null, { op: 'forum_save', icon: val(r, 'icon'), name: val(r, 'name'), desc: val(r, 'desc'), admin_key: adminKey }); toast('הפורום נוסף'); reload(); }
+      catch (err) { toast(err.message); }
+    }
+    if (b.dataset.del) {
+      const id = b.dataset.del, f = forumOf(id), r = b.closest('.arow');
+      const others = FORUMS.filter((x) => x.id !== id);
+      if (!others.length) return toast(ERR.last_forum);
+      r.querySelector('.delbox')?.remove();
+      const box = document.createElement('div'); box.className = 'delbox';
+      box.innerHTML = f.threads
+        ? `<b>מחיקת "${esc(f.name)}"</b> - מה לעשות ב-${f.threads} הדיונים שבו?
+           <select class="finput" name="mv"><option value="">למחוק את כל הדיונים</option>${others.map((x) => `<option value="${x.id}"${x === others[0] ? ' selected' : ''}>להעביר ל: ${esc(x.name)}</option>`).join('')}</select>
+           <button class="btn sm" data-delok="${id}" style="background:var(--bad)">אישור מחיקה</button><button class="btn ghost sm" data-delno="1">ביטול</button>`
+        : `<b>למחוק את הפורום "${esc(f.name)}"?</b> (אין בו דיונים) <button class="btn sm" data-delok="${id}" style="background:var(--bad)">אישור מחיקה</button><button class="btn ghost sm" data-delno="1">ביטול</button>`;
+      r.appendChild(box);
+    }
+    if (b.dataset.delno) b.closest('.delbox').remove();
+    if (b.dataset.delok) {
+      const sel = b.closest('.delbox').querySelector('[name=mv]');
+      const move_to = sel ? sel.value : '';
+      if (sel && !move_to && !confirm('כל הדיונים בפורום יימחקו. להמשיך?')) return;
+      try { await api(null, { op: 'forum_delete', id: b.dataset.delok, move_to: move_to || undefined, admin_key: adminKey }); toast('הפורום נמחק'); reload(); }
+      catch (err) { toast(err.message); }
+    }
+  };
+  window.scrollTo(0, 0);
+}
+
+function adminTabs(on) {
+  return `<div class="atabs"><a href="#/admin" class="${on === 'forums' ? 'on' : ''}">⚙ פורומים</a><a href="#/admin/agent" class="${on === 'agent' ? 'on' : ''}">🤖 סוכן פיתוח</a><a href="#/admin/users" class="${on === 'users' ? 'on' : ''}">👥 משתמשים מורשים</a><a href="#/admin/code" class="${on === 'code' ? 'on' : ''}">🔑 קוד ניהול</a></div>`;
+}
+async function needAdmin() {
+  if (!adminKey) await askAdmin();
+  if (!adminKey) { app.innerHTML = '<div class="empty">נדרש קוד ניהול</div>'; return false; }
+  return true;
+}
+
+// ── משתמשים מורשים ──
+async function viewUsers() {
+  if (!(await needAdmin())) return;
+  document.title = 'משתמשים · BRETLER';
+  const j = await api(null, { op: 'users_list', admin_key: adminKey });
+  const row = (u) => `
+    <div class="urow" data-email="${esc(u.email)}">
+      <input class="inp" name="name" value="${esc(u.name)}" maxlength="40" placeholder="שם">
+      <div class="uemail" dir="ltr">${esc(u.email)}</div>
+      <label class="remember" style="margin:0"><input type="checkbox" name="active"${u.active ? ' checked' : ''}> פעיל</label>
+      <div class="acts"><button class="btn sm" data-us="1">שמירה</button><button class="btn ghost sm" data-ud="1" style="color:var(--bad)">הסרה</button></div>
+      <div class="cnt">${u.last_login ? 'כניסה אחרונה: ' + tm(u.last_login) : 'עדיין לא נכנס'}${u.sessions ? ` · מחובר ב-${u.sessions} מכשירים` : ''}</div>
+    </div>`;
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">ראשי</a> ‹ <span>משתמשים מורשים</span></div>
+    ${adminTabs('users')}
+    <div class="card">
+      <div class="card-h"><h2>👥 משתמשים מורשים</h2><span class="fdesc">רק כתובות ברשימה יכולות להיכנס לפורום. השם יופיע ליד ההודעות.</span></div>
+      ${j.users.map(row).join('') || '<div class="empty">עדיין אין משתמשים - הוסיפו את הראשון למטה</div>'}
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-h"><h3>➕ הוספת משתמש</h3></div>
+      <div class="urow" id="newU">
+        <input class="inp" name="name" maxlength="40" placeholder="שם מלא">
+        <input class="inp" name="email" type="email" dir="ltr" placeholder="name@gmail.com">
+        <span></span>
+        <div class="acts"><button class="btn gold sm" id="addU">הוספה</button></div>
+      </div>
+    </div>
+    <div class="fdesc" style="margin-top:10px">הסרה או ביטול סימון "פעיל" מנתקים את המשתמש מכל המכשירים מיד.</div>`;
+  app.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const r = b.closest('.urow');
+    try {
+      if (b.id === 'addU') { await api(null, { op: 'user_save', email: r.querySelector('[name=email]').value, name: r.querySelector('[name=name]').value, admin_key: adminKey }); toast('נוסף'); return viewUsers(); }
+      if (b.dataset.us) { await api(null, { op: 'user_save', email: r.dataset.email, name: r.querySelector('[name=name]').value, active: r.querySelector('[name=active]').checked, admin_key: adminKey }); toast('נשמר'); return viewUsers(); }
+      if (b.dataset.ud) { if (!confirm('להסיר את המשתמש ולנתק אותו?')) return; await api(null, { op: 'user_delete', email: r.dataset.email, admin_key: adminKey }); toast('הוסר'); return viewUsers(); }
+    } catch (err) { toast(err.message); }
+  };
+  window.scrollTo(0, 0);
+}
+
+// ── קוד ניהול ──
+async function viewCode() {
+  if (!(await needAdmin())) return;
+  document.title = 'קוד ניהול · BRETLER';
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">ראשי</a> ‹ <span>קוד ניהול</span></div>
+    ${adminTabs('code')}
+    <div class="card"><div class="card-h"><h2>🔑 החלפת קוד הניהול</h2></div>
+      <div class="editor">
+        <div class="fdesc" style="margin-bottom:12px">קוד הניהול של BRETLER נפרד מקוד הדשבורד של האתר. הקוד נשמר בשרת בצורה מוצפנת (hash) בלבד, כך שאי אפשר לשחזר אותו - רק להחליף.</div>
+        <div class="row2">
+          <div class="field"><label>קוד חדש (4 ספרות או יותר)</label><input class="inp" type="password" inputmode="numeric" id="nc1" autocomplete="new-password"></div>
+          <div class="field"><label>הקלדה חוזרת</label><input class="inp" type="password" inputmode="numeric" id="nc2" autocomplete="new-password"></div>
+        </div>
+        <button class="btn" id="ncSave">החלפת קוד</button>
+      </div>
+    </div>`;
+  $('#ncSave').onclick = async () => {
+    const a = $('#nc1').value, b = $('#nc2').value;
+    if (a !== b) return toast('הקודים אינם זהים');
+    try {
+      await api(null, { op: 'admin_change_code', new_code: a, admin_key: adminKey });
+      adminKey = a; sessionStorage.setItem('bretler.admin', a); toast('הקוד הוחלף'); $('#nc1').value = $('#nc2').value = '';
+    } catch (e) { toast(e.message); }
+  };
+}
+
+// ── סוכן פיתוח - צ'אט ──
+// כל הוראה היא שיחה: ההודעות מוצגות כבועות (מנהל / סוכן), ובתחתית תיבת כתיבה. תגובה בשיחה מחזירה אותה לתור הסוכן.
+const ST_LABEL = { pending: 'ממתין לסוכן', working: 'הסוכן עובד על זה', review: 'מוכן - ממתין לאישורך', approved: 'אושר - ממתין למיזוג', done: 'הושלם ועלה לאתר', needs_info: 'הסוכן שואל שאלה', failed: 'נכשל', cancelled: 'בוטל' };
+let agentTimer = null;
+async function viewAgent(sel) {
+  if (!(await needAdmin())) return;
+  document.title = 'סוכן פיתוח · BRETLER';
+  const j = await api(null, { op: 'agent_list', admin_key: adminKey });
+  const tasks = j.tasks;
+  const cur = sel === 'new' ? null : tasks.find((t) => t.id === +sel) || null;
+  const isNew = sel === 'new' || (!cur && !tasks.length);
+  const lastOf = (t) => t.messages[t.messages.length - 1];
+  const needsMe = (t) => ['review', 'needs_info', 'failed'].includes(t.status);
+  const open = tasks.filter((t) => !['done', 'cancelled'].includes(t.status)).length;
+  const item = (t) => { const m = lastOf(t); return `
+    <a class="conv${cur && cur.id === t.id ? ' on' : ''}" href="#/admin/agent/${t.id}">
+      <span class="conv-t"><b>${esc(t.title)}</b><span class="conv-time">${tm(t.updated_at)}</span></span>
+      <span class="conv-s">${needsMe(t) ? '<i class="dot"></i>' : ''}<span class="st st-${t.status}">${ST_LABEL[t.status] || t.status}</span>
+        <span class="conv-last">${m ? (m.from === 'agent' ? '🤖 ' : 'אני: ') + esc(plain(m.text).slice(0, 90)) : ''}</span></span>
+    </a>`; };
+  const KIND = { instruction: '📋 הוראה', reply: '', answer: '💬 תשובה', note: '📝 הערה', question: '❓ שאלה', report: '✅ דיווח' };
+  const kindOf = (m) => m.kind || (m.from === 'admin' ? 'reply' : 'report');
+  const bubble = (m, i) => `
+    <div class="bub ${m.from === 'agent' ? 'agent' : 'admin'} k-${kindOf(m)}" id="m${i}">
+      <span class="bub-who">${m.from === 'agent' ? '🤖 הסוכן' : '🛡 אני'}${KIND[kindOf(m)] ? ' · ' + KIND[kindOf(m)] : ''} · ${tm(m.at)}</span>
+      <div class="bub-body">${fmt(m.text)}</div>
+      ${m.from === 'agent' ? `<button class="bub-reply" data-re="${i}" title="להגיב להודעה הזו">↩ תגובה</button>` : ''}
+    </div>`;
+  const chat = cur ? `
+    <div class="card chat">
+      <div class="card-h">
+        <div style="min-width:0"><a class="back" href="#/admin/agent">→ כל השיחות</a><h2>#${cur.id} ${esc(cur.title)}</h2>
+          <div class="fdesc"><span class="st st-${cur.status}">${ST_LABEL[cur.status] || cur.status}</span> · ${cur.mode === 'publish' ? '⚡ פרסום ישיר לאתר' : '👁 לבדיקה לפני פרסום'}
+          ${cur.branch ? ` · ענף <code class="ltr">${esc(cur.branch)}</code>` : ''}${cur.commit_sha ? ` · קומיט <code class="ltr">${esc(cur.commit_sha.slice(0, 8))}</code>` : ''}</div></div>
+        <div class="chat-acts">
+          ${cur.status === 'review' ? `<button class="btn gold sm" data-a="approve">✔ אישור ומיזוג לאתר</button>` : ''}
+          ${['done', 'cancelled'].includes(cur.status) ? '' : `<button class="btn ghost sm" data-a="cancel">ביטול</button>`}
+          <button class="btn ghost sm" data-a="delete" style="color:var(--bad)">מחיקה</button>
+        </div>
+      </div>
+      ${(() => { const pct = cur.status === 'done' ? 100 : cur.percent; const nq = cur.messages.filter((m) => m.from === 'agent' && kindOf(m) === 'question').length; const nn = cur.messages.filter((m) => m.from === 'agent' && kindOf(m) === 'note').length;
+        return `<div class="tstat"><span class="tstat-l">⏱ מצב עבודה</span><div class="prog"><div class="prog-bar"><i style="width:${pct ?? 0}%"></i></div><b>${pct != null ? pct + '%' : '—'}</b></div>
+        <span class="fdesc">${cur.progress ? esc(cur.progress) + ' · ' : ''}עודכן ${tm(cur.updated_at)}${nq ? ` · ❓ ${nq} שאלות` : ''}${nn ? ` · 📝 ${nn} הערות` : ''}</span></div>`; })()}
+      ${cur.status === 'needs_info' ? '<div class="qnote">❓ הסוכן מחכה לתשובה שלך - כתבו אותה בתיבה למטה</div>' : ''}
+      <div class="bubs">${cur.messages.map(bubble).join('') || '<div class="empty">אין הודעות</div>'}
+        ${['pending', 'approved', 'working'].includes(cur.status) ? `<div class="typing">🤖 ${cur.status === 'working' ? 'הסוכן עובד על זה עכשיו...' : 'הסוכן יקרא את ההודעה בבדיקה הבאה (בכל שעה)'}</div>` : ''}
+      </div>
+      <div class="composer">
+        <div id="reQuote"></div>
+        <textarea class="inp" id="cmsg" placeholder="${cur.status === 'done' ? 'כתבו כאן כדי להמשיך את השיחה (ההוראה תחזור לסוכן)...' : 'תגובה, תיקון או תשובה לסוכן...'}"></textarea>
+        <div class="composer-b"><span class="attbar" style="margin:0"><button type="button" id="catt">📎 צירוף קובץ</button><span class="ehint" style="margin:0">Ctrl+Enter לשליחה · אפשר לגרור או להדביק קבצים</span></span><button class="btn" id="csend">שליחה ➤</button></div>
+      </div>
+    </div>` : `
+    <div class="card chat">
+      <div class="card-h"><div><a class="back" href="#/admin/agent">→ כל השיחות</a><h2>💬 שיחה חדשה עם הסוכן</h2>
+        <div class="fdesc">כתבו מה לשנות או להוסיף באתר, או שאלה. הסוכן בודק בכל שעה, מבצע, בודק בדפדפן ועונה כאן בשיחה.</div></div></div>
+      <div class="bubs"><div class="bub agent"><span class="bub-who">🤖 הסוכן</span><div class="bub-body">שלום! מה תרצו שאעשה באתר? אפשר לכתוב בחופשיות, ואם משהו לא ברור - אשאל כאן.</div></div></div>
+      <div class="composer">
+        <input class="inp" id="ctitle" maxlength="140" placeholder="נושא (לא חובה - אם ריק, השורה הראשונה תהיה הנושא)">
+        <textarea class="inp" id="cmsg" placeholder="מה לעשות, באיזה דף, איך זה צריך להיראות..."></textarea>
+        <div class="attbar" style="margin:0"><button type="button" id="catt">📎 צירוף קובץ / צילום מסך</button><span class="ehint" style="margin:0">אפשר גם לגרור קובץ לתיבה או להדביק צילום מסך (Ctrl+V)</span></div>
+        <div class="composer-b">
+          <div class="radios"><label><input type="radio" name="amode" value="review" checked><span>👁 להכין לבדיקה - אאשר לפני שעולה לאתר</span></label>
+            <label><input type="radio" name="amode" value="publish"><span>⚡ לפרסם ישירות</span></label></div>
+          <button class="btn gold" id="csend">שליחה ➤</button>
+        </div>
+      </div>
+    </div>`;
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">ראשי</a> ‹ <span>סוכן פיתוח</span></div>
+    ${adminTabs('agent')}
+    <div class="agent-grid${cur || isNew ? ' has-chat' : ''}">
+      <div class="card convs">
+        <div class="card-h"><h3>שיחות (${open} פתוחות)</h3><a class="btn gold sm" href="#/admin/agent/new">＋ שיחה חדשה</a></div>
+        <div class="fdesc" style="padding:6px 16px;border-bottom:1px solid var(--line2)">${j.agent_seen ? 'הסוכן בדק לאחרונה ' + tm(j.agent_seen) : 'הסוכן עדיין לא בדק הודעות'}</div>
+        ${tasks.map(item).join('') || '<div class="empty">עדיין אין שיחות</div>'}
+      </div>
+      ${cur || isNew ? chat : '<div class="card chat nochat"><div class="empty">בחרו שיחה מהרשימה, או פתחו <a href="#/admin/agent/new">שיחה חדשה</a></div></div>'}
+    </div>`;
+  const ta = $('#cmsg');
+  const draftKey = 'agentdraft.' + (cur ? cur.id : 'new');
+  if (ta) { ta.value = LS.get(draftKey, ''); ta.oninput = () => LS.set(draftKey, ta.value); ta.onkeydown = (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('#csend').click(); }; }
+  let reIdx = null;
+  const setRe = (i) => {
+    reIdx = i; const m = i == null ? null : cur.messages[i];
+    $('#reQuote').innerHTML = m ? `<div class="qbox"><span>בתגובה ל: ${esc(plain(m.text).slice(0, 140))}</span><button title="ביטול">✕</button></div>` : '';
+    if (m) $('#reQuote button').onclick = () => setRe(null);
+  };
+  const send = async (b) => {
+    const text = ta.value.trim(); if (text.length < 2) return toast('ההודעה ריקה');
+    b.disabled = true;
+    try {
+      if (cur) {
+        const q = reIdx != null ? plain(cur.messages[reIdx].text).split('\n').filter(Boolean).slice(0, 2).map((l) => '> ' + l.slice(0, 200)).join('\n') + '\n' : '';
+        await api(null, { op: 'agent_action', id: cur.id, action: 'reply', text: q + text, admin_key: adminKey });
+        LS.set(draftKey, ''); toast('נשלח לסוכן'); viewAgent(cur.id);
+      } else {
+        const title = ($('#ctitle').value.trim() || text.split('\n')[0]).slice(0, 80);
+        const r = await api(null, { op: 'agent_add', title: title.length >= 3 ? title : 'הודעה: ' + title, body: text, mode: document.querySelector('[name=amode]:checked').value, admin_key: adminKey });
+        LS.set(draftKey, ''); toast('נשלח לסוכן'); go('#/admin/agent/' + r.id);
+      }
+    } catch (e) { toast(e.message); b.disabled = false; }
+  };
+  wireAttach(ta, $('#catt'));
+  app.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'csend') return send(b);
+    if (b.dataset.re != null) { setRe(+b.dataset.re); ta.focus(); return; }
+    const action = b.dataset.a; if (!action || !cur) return;
+    if (action === 'delete' && !confirm('למחוק את השיחה?')) return;
+    if (action === 'approve' && !confirm('לאשר ולמזג לאתר?')) return;
+    if (action === 'cancel' && !confirm('לבטל את ההוראה?')) return;
+    try { await api(null, { op: 'agent_action', id: cur.id, action, text: '', admin_key: adminKey }); toast('בוצע'); if (action === 'delete') go('#/admin/agent'); else viewAgent(cur.id); }
+    catch (err) { toast(err.message); }
+  };
+  // בשיחה פתוחה - גוללים לסוף (להודעה האחרונה ולתיבת הכתיבה)
+  if (cur && window.innerWidth > 900) { const last = app.querySelector('.bubs .bub:last-of-type'); (last || ta).scrollIntoView({ block: 'center' }); }
+  else if (cur) ta.scrollIntoView({ block: 'end' });
+  else window.scrollTo(0, 0);
+  // רענון אוטומטי כל 30 שניות כשיש תשובה חדשה מהסוכן (בלי לאבד טקסט שבכתיבה)
+  clearInterval(agentTimer);
+  const stamp = tasks.map((t) => t.id + ':' + t.updated_at).join(',');
+  agentTimer = setInterval(async () => {
+    if (!/^#\/admin\/agent/.test(location.hash)) return clearInterval(agentTimer);
+    if (document.hidden || (ta && ta.value.trim() && document.activeElement === ta)) return;
+    try {
+      const k = await api(null, { op: 'agent_list', admin_key: adminKey });
+      if (k.tasks.map((t) => t.id + ':' + t.updated_at).join(',') !== stamp) viewAgent(sel);
+    } catch {}
+  }, 30000);
+}
+
+// ── חיפוש מתקדם ──
+async function viewSearch(q) {
+  const P = {
+    q: q.get('q') || '', mode: q.get('mode') || 'all', in: q.get('in') || 'all',
+    author: q.get('author') || '', forum: q.get('forum') || '', tag: q.get('tag') || '', since: q.get('since') || '', page: +(q.get('page') || 1),
+  };
+  document.title = 'חיפוש · BRETLER';
+  $('#qsIn').value = P.q;
+  const radio = (name, val, label) => `<label><input type="radio" name="${name}" value="${val}"${P[name] === val ? ' checked' : ''}><span>${label}</span></label>`;
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">ראשי</a> ‹ <span>חיפוש</span></div>
+    <div class="card">
+      <div class="card-h"><h2>🔍 חיפוש בכל ההודעות</h2></div>
+      <form class="sform" id="sf">
+        <div class="field full" style="margin:0"><label>מילים לחיפוש</label><input class="inp" name="q" value="${esc(P.q)}" placeholder='למשל: רוב וחזקה'></div>
+        <div class="field" style="margin:0"><label>אופן ההתאמה</label><div class="radios">${radio('mode', 'all', 'כל המילים')}${radio('mode', 'any', 'אחת המילים')}${radio('mode', 'phrase', 'ביטוי מדויק')}</div></div>
+        <div class="field" style="margin:0"><label>חיפוש ב</label><div class="radios">${radio('in', 'all', 'הכול')}${radio('in', 'title', 'כותרות')}${radio('in', 'body', 'תוכן')}</div></div>
+        <div class="field" style="margin:0"><label>מתאריך</label><select class="inp" name="since">
+          ${[['', 'כל הזמנים'], ['1', 'יממה אחרונה'], ['7', 'שבוע'], ['30', 'חודש'], ['365', 'שנה']].map(([v, l]) => `<option value="${v}"${P.since === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+        <div class="field" style="margin:0"><label>כותב</label><input class="inp" name="author" value="${esc(P.author)}" placeholder="שם תצוגה"></div>
+        <div class="field" style="margin:0"><label>פורום</label><select class="inp" name="forum"><option value="">כל הפורומים</option>${FORUMS.map((x) => `<option value="${x.id}"${x.id === P.forum ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>
+        <div class="field" style="margin:0"><label>נושא</label><input class="inp" name="tag" list="tagsList" value="${esc(P.tag)}" placeholder="כל הנושאים"><datalist id="tagsList"></datalist></div>
+        <div class="full"><button class="btn">חיפוש</button></div>
+      </form>
+      <div id="sr"></div>
+    </div>`;
+  api({ op: 'tags' }).then((j) => { $('#tagsList').innerHTML = [...new Set([...j.tags.map((t) => t.tag), ...j.suggested])].map((t) => `<option value="${esc(t)}">`).join(''); }).catch(() => {});
+  $('#sf').onsubmit = (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target), o = {};
+    for (const [k, v] of fd) if (String(v).trim()) o[k] = String(v).trim();
+    go('#/search?' + new URLSearchParams(o));
+  };
+  if (!P.q && !P.author && !P.tag) { $('#sr').innerHTML = '<div class="empty">הזינו מילים לחיפוש בכותרות ובתוכן של כל ההודעות בפורום</div>'; return; }
+  $('#sr').innerHTML = '<div class="loading">מחפש...</div>';
+  const params = { op: 'search', ...P }; for (const k in params) if (params[k] === '') delete params[k];
+  let j;
+  try { j = await api(params); } catch (err) { $('#sr').innerHTML = `<div class="empty">${esc(err.message)}</div>`; return; }
+  const terms = j.terms || [];
+  const items = j.results.map((r) => `
+    <div class="sres">
+      <a class="stitle" href="#/t/${r.thread_id}/p${r.post_id}">${hl(esc(r.title), terms)}</a>
+      <div class="sbody">${hl(esc(snippetAround(r.body, terms)), terms)}</div>
+      <div class="tsub"><span>${esc(r.author)}</span><span>${tm(r.created_at)}</span><a href="#/f/${r.forum}">${esc(forumOf(r.forum)?.name || '')}</a>${r.thanks ? `<span>👍 ${r.thanks}</span>` : ''}${(r.tags || []).map((x) => tagHtml(x, x === P.tag)).join('')}</div>
+    </div>`).join('');
+  $('#sr').innerHTML = `<div class="scount">נמצאו ${j.total} הודעות</div>${items || '<div class="empty">לא נמצאו תוצאות. נסו "אחת המילים" או פחות מילים.</div>'}
+    ${pager(j.page, j.pages, (p) => go('#/search?' + new URLSearchParams({ ...Object.fromEntries(Object.entries(P).filter(([, v]) => v !== '')), page: p })))}`;
+}
+
+// ── עותק לא מקוון בדיסק און קי ──
+// הדפדפן (Chrome / Edge במחשב) כותב לתיקייה שנבחרה בדיסק: FORUM.html (צפייה בלי אינטרנט), forum-data.js (התוכן),
+// forum-prev.js (העדכון הקודם - להצגת השינויים) וסקריפט עדכון ל-Windows. התיקייה נזכרת, ובכל כניסה לפורום
+// כשהדיסק מחובר (והדפדפן כבר קיבל הרשאה) העותק מתעדכן לבד.
+const OFF_FILES = ['FORUM.html', 'update-forum.cmd', 'update-forum.ps1'];
+const offDb = () => new Promise((res, rej) => { const r = indexedDB.open('bretler-offline', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function offHandle(set) {
+  try {
+    const db = await offDb();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction('h', set === undefined ? 'readonly' : 'readwrite'), st = tx.objectStore('h');
+      const r = set === undefined ? st.get('dir') : (set ? st.put(set, 'dir') : st.delete('dir'));
+      r.onsuccess = () => res(set === undefined ? r.result || null : null); r.onerror = () => rej(r.error);
+    });
+  } catch { return null; }
+}
+async function offFiles() {
+  const r = await fetch(API + '?op=export&fmt=js', { cache: 'no-store', headers: session ? { 'X-Bretler-Session': session } : {} });
+  if (r.status === 401) throw new Error('יש להיכנס לחשבון כדי לעדכן את העותק');
+  if (!r.ok) throw new Error('שגיאה בהורדת התוכן (' + r.status + ')');
+  const data = await r.text();
+  if (!data.startsWith('window.BRETLER_DATA={"hash":"')) throw new Error('תשובה לא צפויה מהשרת');
+  // מפתח קריאה אישי לסקריפט העדכון שבדיסק (עובד גם במחשב בלי כניסה לחשבון; מאפשר רק קריאה)
+  const xk = (await api(null, { op: 'export_key' })).key;
+  const files = { 'forum-data.js': data, 'forum-key.txt': xk, 'forum-site.txt': location.origin };
+  for (const f of OFF_FILES) { const x = await fetch('/offline/' + f, { cache: 'no-store' }); if (!x.ok) throw new Error('שגיאה בהורדת ' + f); files[f] = await x.text(); }
+  return files;
+}
+const hashOf = (s) => (String(s || '').match(/"hash":"(\w+)"/) || [])[1] || '';
+async function offWrite(dir) {
+  const files = await offFiles();
+  const write = async (name, text) => { const fh = await dir.getFileHandle(name, { create: true }); const w = await fh.createWritable(); await w.write(text); await w.close(); };
+  let old = null;
+  try { old = await (await (await dir.getFileHandle('forum-data.js')).getFile()).text(); } catch {}
+  const changed = !!old && hashOf(old) !== hashOf(files['forum-data.js']);
+  if (changed) await write('forum-prev.js', 'window.BRETLER_PREV=' + old.slice(old.indexOf('=') + 1));
+  for (const [n, t] of Object.entries(files)) await write(n, t);
+  LS.set('offline.last', { at: Date.now(), changed, first: !old, dir: dir.name });
+  return { changed, first: !old };
+}
+// עדכון אוטומטי בכניסה לפורום - רק אם הדפדפן כבר זוכר הרשאה לתיקייה, ולא יותר מפעם בעשר דקות
+async function offAuto() {
+  if (!window.showDirectoryPicker) return;
+  const last = LS.get('offline.last', null);
+  if (last && Date.now() - last.at < 10 * 60 * 1000) return;
+  const dir = await offHandle(); if (!dir) return;
+  try {
+    if ((await dir.queryPermission({ mode: 'readwrite' })) !== 'granted') return;
+    const r = await offWrite(dir);
+    toast(r.changed ? '💾 העותק בדיסק און קי עודכן - יש שינויים' : '💾 העותק בדיסק און קי מעודכן');
+  } catch { /* הדיסק לא מחובר - לא מציגים שגיאה */ }
+}
+async function viewOffline() {
+  document.title = 'עותק לדיסק און קי · BRETLER';
+  const can = !!window.showDirectoryPicker;
+  const dir = can ? await offHandle() : null;
+  const last = LS.get('offline.last', null);
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">ראשי</a> ‹ <span>עותק לדיסק און קי</span></div>
+    <div class="card"><div class="card-h"><h2>💾 עותק של הפורום לדיסק און קי</h2></div>
+      <div class="editor">
+        <div class="fdesc" style="margin-bottom:10px">שומרים בדיסק און קי עותק של כל הפורום. במחשב בלי אינטרנט פותחים את הקובץ <b>FORUM.html</b> שבדיסק (לחיצה כפולה) ורואים את כל הפורומים, הדיונים וההודעות, עם חיפוש, ועם דף <b>"🔔 שינויים"</b> שמראה מה חדש מאז העדכון הקודם (דיונים חדשים, הודעות חדשות והודעות שנערכו).</div>
+        ${last ? `<div class="okline">עודכן לאחרונה ${tm(Math.floor(last.at / 1000))}${last.dir ? ` לתיקייה <code>${esc(last.dir)}</code>` : ''}${last.changed ? ' - היו שינויים' : ''}</div>` : ''}
+        ${can ? `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px">
+            ${dir ? `<button class="btn gold" id="offNow">🔄 עדכון הדיסק עכשיו${dir.name ? ' (' + esc(dir.name) + ')' : ''}</button><button class="btn ghost" id="offPick">בחירת דיסק / תיקייה אחרת</button><button class="btn ghost sm" id="offForget">שכחת התיקייה</button>`
+                  : `<button class="btn gold" id="offPick">📁 בחירת הדיסק און קי ויצירת העותק</button>`}
+          </div>
+          <ol class="steps">
+            <li>מחברים את הדיסק און קי למחשב עם אינטרנט, ולוחצים על הכפתור. בחלון שנפתח בוחרים את הדיסק (או תיקייה בתוכו) ומאשרים "עריכת קבצים".</li>
+            <li>כדי שהדיסק יתעדכן <b>לבד בכל חיבור</b>: כשהדפדפן שואל - לבחור <b>"לאפשר בכל ביקור"</b>. מאז, בכל פעם שנכנסים לפורום כשהדיסק מחובר, העותק מתעדכן אוטומטית.</li>
+            <li>אפשר גם בלי לפתוח את האתר: לחיצה כפולה על <code>update-forum.cmd</code> שבדיסק (במחשב Windows עם אינטרנט) מעדכנת את העותק.</li>
+            <li>במחשב בלי אינטרנט: לפתוח את <code>FORUM.html</code> מהדיסק.</li>
+          </ol>`
+        : `
+          <div class="err">הדפדפן הזה לא מאפשר לכתוב ישירות לדיסק. אפשר להשתמש ב-Chrome או Edge במחשב, או להוריד את הקבצים ולשמור אותם בדיסק:</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px"><button class="btn gold" id="offDl">⬇ הורדת קבצי העותק</button></div>
+          <ol class="steps">
+            <li>מורידים את ארבעת הקבצים ומעתיקים אותם לאותה תיקייה בדיסק און קי.</li>
+            <li>בהמשך, לעדכון: לחיצה כפולה על <code>update-forum.cmd</code> שבדיסק במחשב Windows עם אינטרנט.</li>
+            <li>במחשב בלי אינטרנט: לפתוח את <code>FORUM.html</code> מהדיסק.</li>
+          </ol>`}
+        <div class="fdesc">הערה: מטעמי אבטחה, מחשבים לא מריצים תוכנה מדיסק און קי מעצמם ברגע החיבור. לכן העדכון קורה כשנכנסים לפורום באתר (עם "לאפשר בכל ביקור"), או בלחיצה על <code>update-forum.cmd</code>.</div>
+      </div>
+    </div>`;
+  const run = async (b, d) => {
+    b.disabled = true; const t = b.textContent; b.textContent = 'מעדכן...';
+    try {
+      if ((await d.requestPermission({ mode: 'readwrite' })) !== 'granted') throw new Error('לא ניתנה הרשאה לכתוב לדיסק');
+      const r = await offWrite(d); await offHandle(d);
+      toast(r.first ? 'העותק נוצר בדיסק' : r.changed ? 'הדיסק עודכן - יש שינויים' : 'הדיסק עודכן - אין שינויים חדשים'); viewOffline();
+    } catch (e) { toast(e.name === 'NotFoundError' ? 'הדיסק לא נמצא - האם הוא מחובר?' : e.message); b.disabled = false; b.textContent = t; }
+  };
+  $('#offPick') && ($('#offPick').onclick = async (e) => {
+    const b = e.currentTarget; let d;
+    try { d = await window.showDirectoryPicker({ id: 'bretler-usb', mode: 'readwrite' }); } catch { return; }
+    run(b, d);
+  });
+  $('#offNow') && ($('#offNow').onclick = (e) => run(e.currentTarget, dir));
+  $('#offForget') && ($('#offForget').onclick = async () => { await offHandle(false); LS.set('offline.last', null); viewOffline(); });
+  $('#offDl') && ($('#offDl').onclick = async (e) => {
+    const b = e.currentTarget; b.disabled = true;
+    try {
+      const files = await offFiles();
+      for (const [n, t] of Object.entries(files)) {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'application/octet-stream' })); a.download = n;
+        document.body.appendChild(a); a.click(); a.remove(); await new Promise((r) => setTimeout(r, 400));
+      }
+      toast('הקבצים הורדו');
+    } catch (err) { toast(err.message); }
+    b.disabled = false;
+  });
+  window.scrollTo(0, 0);
+}
+
+$('#qs').onsubmit = (e) => { e.preventDefault(); const v = $('#qsIn').value.trim(); if (v) go('#/search?' + new URLSearchParams({ q: v })); };
+
+(async () => {
+  if (session) { try { const r = await api(null, { op: 'me' }); if (r.user) await setMe(r.user); } catch {} }
+  route();
+  offAuto();
+})();
+})();
+</script>
+</body>
+</html>
