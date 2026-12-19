@@ -27,6 +27,7 @@
 //   POST /api/forum  { op:'mod', thread_id, action:'pin'|'unpin'|'lock'|'unlock'|'delete'|'move'|'tags'|'rename', forum?, tags?, title?, admin_key }
 //   GET  /api/forum?op=texts                                 -> { texts, defaults }  (פתוח לכולם)
 //   POST /api/forum  { op:'texts_save', texts:{...}, admin_key }
+//   POST /api/forum  { op:'import_url', url, force?, admin_key }        (ייבוא חד-פעמי מ-op=export של פורום אחר)
 //   POST /api/forum  { op:'admin_check', admin_key }
 //   POST /api/forum  { op:'admin_change_code', admin_key, new_code }
 //   POST /api/forum  { op:'agent_list', admin_key }                                -> { tasks:[...] }
@@ -649,6 +650,63 @@ export async function onRequestPost({ request, env }) {
         return json({ ok: true });
       }
 
+      case 'import_url': {
+        // ייבוא חד-פעמי של פורומים, דיונים, הודעות ונושאים מייצוא JSON של פורום אחר (op=export)
+        if (!isAdmin) return json({ ok: false, error: 'forbidden' }, 403);
+        const done = await db.prepare("SELECT value FROM bretler_config WHERE key = 'imported'").first();
+        if (done && !d.force) return json({ ok: false, error: 'already_imported', at: +done.value }, 409);
+        let src;
+        try { src = new URL(String(d.url || '')); } catch { return json({ ok: false, error: 'bad_url' }, 400); }
+        if (src.protocol !== 'https:') return json({ ok: false, error: 'bad_url' }, 400);
+        let ex;
+        try { const r = await fetch(src.toString(), { headers: { Accept: 'application/json' } }); ex = await r.json(); } catch { return json({ ok: false, error: 'import_fetch' }, 502); }
+        if (!ex || !Array.isArray(ex.forums) || !Array.isArray(ex.threads) || !Array.isArray(ex.posts)) return json({ ok: false, error: 'import_format' }, 400);
+        // פורומים: עדכון לפי מזהה, באותו סדר; פורומי ברירת מחדל ריקים שלא קיימים במקור - נמחקים
+        const srcIds = new Set();
+        let sort = 0;
+        for (const f of ex.forums) {
+          const id = String(f.id || '').slice(0, 40); if (!id) continue; srcIds.add(id);
+          await db.prepare(`INSERT INTO bretler_forums (id, name, icon, description, sort) VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET name = excluded.name, icon = excluded.icon, description = excluded.description, sort = excluded.sort`)
+            .bind(id, clip(f.name, 60) || id, clip(f.icon, 8), clip(f.desc, 200), sort++).run();
+        }
+        for (const f of FORUMS) {
+          if (srcIds.has(f.id)) continue;
+          const n = await db.prepare('SELECT COUNT(*) n FROM bretler_threads WHERE forum = ?').bind(f.id).first();
+          if (!n?.n) await db.prepare('DELETE FROM bretler_forums WHERE id = ?').bind(f.id).run();
+          else await db.prepare('UPDATE bretler_forums SET sort = ? WHERE id = ?').bind(sort++, f.id).run();
+        }
+        // דיונים והודעות (מזהים חדשים; ציטוטים ממופים למזהים החדשים)
+        const tmap = new Map(), pmap = new Map();
+        const posts = [...ex.posts].sort((a, b) => a.id - b.id);
+        let nt = 0, np = 0;
+        for (const t of [...ex.threads].sort((a, b) => a.id - b.id)) {
+          if (!srcIds.has(String(t.forum))) continue;
+          const r = await db.prepare(`INSERT INTO bretler_threads (forum, title, author, created_at, last_at, replies, pinned, locked)
+            VALUES (?, ?, ?, ?, ?, 0, ?, ?) RETURNING id`).bind(String(t.forum), clip(t.title, LIMITS.title), clip(t.author, LIMITS.author),
+            +t.created_at || now(), +t.last_at || +t.created_at || now(), t.pinned ? 1 : 0, t.locked ? 1 : 0).first();
+          tmap.set(t.id, r.id); nt++;
+          for (const tag of (Array.isArray(t.tags) ? t.tags : []).slice(0, 8))
+            await db.prepare('INSERT OR IGNORE INTO bretler_tags (thread_id, tag) VALUES (?, ?)').bind(r.id, clip(tag, 30)).run();
+        }
+        for (const p of posts) {
+          const tid = tmap.get(p.thread_id); if (!tid) continue;
+          const r = await db.prepare(`INSERT INTO bretler_posts (thread_id, author, author_hash, body, quote_id, created_at, edited_at, thanks)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`).bind(tid, clip(p.author, LIMITS.author), 'import:' + String(p.uid || '').slice(0, 10),
+            String(p.body || '').slice(0, LIMITS.body), p.quote_id ? (pmap.get(p.quote_id) ?? null) : null,
+            +p.created_at || now(), p.edited_at ? +p.edited_at : null, Math.max(0, +p.thanks || 0)).first();
+          pmap.set(p.id, r.id); np++;
+        }
+        // מונים ופרטי ההודעה האחרונה בכל דיון
+        for (const tid of tmap.values()) {
+          const last = await db.prepare('SELECT id, author, created_at FROM bretler_posts WHERE thread_id = ? AND deleted = 0 ORDER BY id DESC LIMIT 1').bind(tid).first();
+          const cnt = await db.prepare('SELECT COUNT(*) n FROM bretler_posts WHERE thread_id = ? AND deleted = 0').bind(tid).first();
+          if (last) await db.prepare('UPDATE bretler_threads SET replies = ?, last_at = ?, last_author = ?, last_post_id = ? WHERE id = ?')
+            .bind(Math.max(0, (cnt?.n || 1) - 1), last.created_at, last.author, last.id, tid).run();
+        }
+        await db.prepare("INSERT INTO bretler_config (key, value) VALUES ('imported', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(String(now())).run();
+        return json({ ok: true, forums: srcIds.size, threads: nt, posts: np });
+      }
       case 'texts_save': {
         if (!isAdmin) return json({ ok: false, error: 'forbidden' }, 403);
         const inp = d.texts && typeof d.texts === 'object' ? d.texts : {};

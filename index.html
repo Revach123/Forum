@@ -444,7 +444,7 @@ const ERR = {
   login_required: 'יש להיכנס לחשבון', bad_email: 'כתובת מייל לא תקינה', mail_failed: 'שליחת המייל נכשלה - נסו שוב מאוחר יותר',
   code_expired: 'הקוד פג תוקף - בקשו קוד חדש', code_tries: 'יותר מדי ניסיונות - בקשו קוד חדש', code_wrong: 'הקוד שגוי',
   file_type: 'סוג הקובץ אינו נתמך (אפשר: תמונות, PDF, Word, Excel, PowerPoint, טקסט, ZIP, שמע ווידאו)', file_big: 'הקובץ גדול מדי - עד 5MB', file_empty: 'הקובץ ריק', storage_full: 'נגמר המקום לקבצים בשרת',
-  unauthorized: 'קוד ניהול שגוי', locked_out: 'יותר מדי ניסיונות שגויים - נסו שוב בעוד רבע שעה', code_short: 'הקוד החדש צריך להיות באורך 4 תווים לפחות', bad_state: 'אפשר לאשר רק הוראה שממתינה לאישור', name_short: 'שם הפורום קצר מדי', last_forum: 'אי אפשר למחוק את הפורום האחרון', no_forum: 'הפורום לא נמצא',
+  already_imported: 'כבר בוצע ייבוא', bad_url: 'כתובת לא תקינה', import_fetch: 'לא הצלחתי לקרוא את הכתובת', import_format: 'הכתובת לא החזירה ייצוא של פורום', unauthorized: 'קוד ניהול שגוי', locked_out: 'יותר מדי ניסיונות שגויים - נסו שוב בעוד רבע שעה', code_short: 'הקוד החדש צריך להיות באורך 4 תווים לפחות', bad_state: 'אפשר לאשר רק הוראה שממתינה לאישור', name_short: 'שם הפורום קצר מדי', last_forum: 'אי אפשר למחוק את הפורום האחרון', no_forum: 'הפורום לא נמצא',
 };
 class LoginRequired extends Error {}
 async function api(params, body) {
@@ -1206,6 +1206,13 @@ async function viewAdmin() {
         <div class="acts"><button class="btn gold sm" id="addF">הוספה</button></div>
       </div>
     </div>
+    <div class="card" style="margin-top:16px"><div class="card-h"><h3>📥 ייבוא הודעות מפורום אחר</h3></div>
+      <div class="editor">
+        <div class="fdesc" style="margin-bottom:10px">ייבוא חד-פעמי של כל הפורומים, הדיונים, התגובות והנושאים מכתובת הייצוא של פורום אחר. פורומים באותו מזהה מתעדכנים בשם ובתיאור שבמקור, ופורומים ריקים שאינם במקור נמחקים.</div>
+        <div class="field"><label>כתובת הייצוא</label><input class="inp" id="impUrl" dir="ltr" value="https://revach.pages.dev/api/bretler?op=export"></div>
+        <button class="btn gold sm" id="impGo">📥 ייבוא</button>
+      </div>
+    </div>
     <div class="card" style="margin-top:16px"><div class="card-h"><h3>עריכה ומחיקה של הודעות</h3></div>
       <div class="editor fdesc"><b>ניהול הדיונים:</b> לוחצים על "📋 ניהול הדיונים בפורום" ליד כל פורום (או נכנסים לפורום). במצב ניהול, מתחת לכל דיון ברשימה יש כפתורים: שינוי כותרת, נעיצה, נעילה, נושאים, העברה לפורום אחר ומחיקה. אפשר גם לסמן כמה דיונים ולפעול על כולם יחד.<br><br>במצב ניהול מופיעים בכל הודעה כפתורי "עריכה" ו"מחיקה", גם בהודעות ישנות ושל כותבים אחרים. בעריכת ההודעה הראשונה בדיון אפשר לשנות גם את הכותרת ואת הנושאים. בראש כל דיון יש כלים לנעיצה, נעילה, העברה לפורום אחר, סיווג נושאים ומחיקת הדיון כולו.</div>
     </div>`;
@@ -1217,6 +1224,18 @@ async function viewAdmin() {
   };
   app.onclick = async (e) => {
     const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'impGo') {
+      if (!confirm('לייבא את כל ההודעות מהכתובת הזו?')) return;
+      b.disabled = true;
+      const run = (force) => api(null, { op: 'import_url', url: $('#impUrl').value.trim(), force, admin_key: adminKey });
+      try {
+        let r;
+        try { r = await run(false); }
+        catch (err) { if (err.message !== ERR.already_imported || !confirm('כבר בוצע ייבוא. ייבוא נוסף ייצור את הדיונים פעם שנייה. להמשיך?')) throw err; r = await run(true); }
+        toast(`יובאו ${r.forums} פורומים, ${r.threads} דיונים ו-${r.posts} הודעות`); reload();
+      } catch (err) { toast(err.message); b.disabled = false; }
+      return;
+    }
     if (b.dataset.up) return move(+b.dataset.up, -1);
     if (b.dataset.down) return move(+b.dataset.down, 1);
     if (b.dataset.save) {
