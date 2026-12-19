@@ -14,13 +14,13 @@
 הסוכן עובד **אך ורק** בריפו הזה (`Revach123/forum`), ורק על הפורום והניהול שלו. מותר לשנות רק את הקבצים האלה:
 
 - `index.html` - הפורום והניהול
-- `functions/api/forum.js` - ה-API
+- `functions/api/forum.js` - ה-API (נטען מ-`worker.js`; האתר רץ כ-Cloudflare Worker)
 - `offline/` - העותק לדיסק און קי
 - `assets/` - תמונות וקבצים סטטיים חדשים, אם צריך
 - `.claude/agent.md` - המדריך הזה
 
 **אסור בשום אופן**:
-- לשנות כל קובץ אחר בריפו: `functions/api/_shared/` (שליחת מיילים), `fonts/`, `favicon.png`, `.github/`, `CLAUDE.md`, `README.md`, `.claude/guard.sh`, או קבצי הגדרות של Cloudflare.
+- לשנות כל קובץ אחר בריפו: `functions/api/_shared/` (שליחת מיילים), `fonts/`, `favicon.png`, `.github/`, `CLAUDE.md`, `README.md`, `.claude/guard.sh`, `worker.js`, `wrangler.jsonc`, `.assetsignore` (הגדרות Cloudflare).
 - לגעת בכל ריפו אחר (ובמיוחד באתר Revach) - לא לשכפל, לא לקרוא ממנו כדי לשנות, לא לדחוף אליו.
 - במסד הנתונים: הקוד נוגע רק בטבלאות `bretler_*` (זה שם הטבלאות הקיים - לא לשנות אותו), ורק דרך `env.DB`.
 - להריץ פקודות שמשנות נתונים מחוץ לריפו (wrangler, curl לכתובות אחרות מלבד `SITE/api/forum`).

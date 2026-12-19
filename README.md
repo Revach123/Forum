@@ -9,11 +9,13 @@
 - `offline/` - צופה לא מקוון וסקריפט עדכון ל-Windows.
 - `.claude/agent.md`, `.claude/guard.sh` - מדריך סוכן הפיתוח ובדיקת הגבולות שלו.
 
-## הקמה ב-Cloudflare Pages
+## הקמה ב-Cloudflare (Workers)
 
-1. Workers & Pages ← Create ← Pages ← Connect to Git ← הריפו הזה. Build command: ריק. Output directory: `/`.
-2. Settings ← Bindings ← D1 database: שם המשתנה `DB` (מסד קיים - הנתונים נשמרים, או מסד חדש - הטבלאות נוצרות לבד).
-3. Settings ← Variables and Secrets:
+הפרויקט נפרס כ-Worker עם קבצים סטטיים (`wrangler.jsonc`, `worker.js`): `/api/forum` מגיע ל-API, כל השאר - קבצים.
+
+1. Workers & Pages ← Create ← Import a repository ← הריפו הזה. Build command: ריק. Deploy command: `npx wrangler deploy`.
+2. מסד הנתונים: `forum_db` (binding `DB`). בפריסה הראשונה wrangler יוצר אותו לבד, ואחר כך מתחבר אליו לפי השם. הטבלאות נוצרות לבד.
+3. Settings ← Variables and Secrets (נשמרים בין פריסות):
    - `MAIL_SCRIPT_URL` - כתובת ה-Apps Script (Web app) ששולח את המיילים.
    - `MAIL_SCRIPT_SECRET` (Secret) - הסוד המשותף עם הסקריפט.
    - `MAIL_FROM` (לא חובה) - כתובת השולח.
