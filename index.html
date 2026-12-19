@@ -331,6 +331,19 @@ textarea.inp{min-height:180px;resize:vertical;line-height:1.8;font-size:1rem}
 .composer textarea.inp{min-height:90px}
 .composer-b{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 @media(max-height:700px){.composer textarea.inp{min-height:64px}.bubs{padding:10px;gap:7px}}
+.welcome{max-width:680px;margin:26px auto 0;overflow:hidden}
+.welcome + .login{margin-top:16px}
+.wl-top{text-align:center;padding:22px 20px 18px;background:linear-gradient(180deg,var(--paper),transparent);border-bottom:1px solid var(--line2);position:relative}
+.wl-bh{position:absolute;top:10px;inset-inline-start:14px;font-size:.8rem;color:var(--faint)}
+.wl-top h1{margin:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:2rem;color:var(--brand)}
+.wl-sub{margin-top:6px;font-family:'Frank Ruhl Libre',serif;font-size:1.15rem;color:var(--gold)}
+.wl-body{padding:16px 22px 18px;line-height:1.85}
+.wl-body p{margin:0 0 10px}
+.wl-rules{margin:4px 0 12px;padding-inline-start:20px}
+.wl-rules li{margin-bottom:4px}
+.wl-note{border-inline-start:3px solid var(--gold);background:var(--paper);padding:8px 12px;border-radius:6px;font-size:.93rem}
+.wl-sign{margin-top:14px;text-align:left;font-family:'Frank Ruhl Libre',serif;color:var(--brand)}
+@media (max-width:600px){.wl-top h1{font-size:1.6rem}.wl-sub{font-size:1rem}.wl-body{padding:12px 14px 14px;line-height:1.75}}
 </style>
 </head>
 <body>
@@ -607,6 +620,25 @@ function viewLogin() {
   document.title = 'כניסה · BRETLER';
   const last = localStorage.getItem('bretler.lastEmail') || '';
   app.innerHTML = `
+    <div class="card welcome">
+      <div class="wl-top">
+        <div class="wl-bh">בס"ד</div>
+        <h1>ברוכים הבאים</h1>
+        <div class="wl-sub">לפורום הלכה בנושאים הקשורים לכשרות בשוק ההון</div>
+      </div>
+      <div class="wl-body">
+        <p>הפורום נועד ללימוד ולעיון משותף בשאלות ההלכתיות העולות בעולם החיסכון וההשקעות:
+          ריבית והיתר עסקא, השקעה במניות ובאגרות חוב, קרנות נאמנות וקרנות סל, קופות גמל, קרנות השתלמות ופנסיה, ושמירת שבת וכשרות בפעילות החברות.</p>
+        <p>מטרתנו להעמיק יחד בסוגיות, לברר את הדברים מתוך המקורות, ולסייע זה לזה להתנהל בממון בדרך התורה.</p>
+        <ul class="wl-rules">
+          <li>נכתוב בשפה נקייה ומכובדת, ונשמור על כבודו של כל משתתף ועל כבוד תלמידי החכמים.</li>
+          <li>נביא מקורות במדויק, ונבחין בין דברים מבוררים לבין סברא והשערה.</li>
+          <li>לא נפרסם פרטים אישיים, ולא נכתוב דברים שיש בהם לשון הרע או רכילות.</li>
+        </ul>
+        <div class="wl-note">הדברים הנכתבים בפורום הם לעיון וללימוד בלבד, ואינם הוראה למעשה. בכל שאלה למעשה יש לפנות לרב מוסמך.</div>
+        <div class="wl-sign">בברכה,<br>הנהלת הפורום</div>
+      </div>
+    </div>
     <div class="card login">
       <div class="card-h"><h2>כניסה לפורום</h2></div>
       <div class="editor">
